@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_theme.dart';
 import '../providers/notification_provider.dart';
 import '../data/models/notification_model.dart';
 
@@ -45,41 +47,41 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Color _getColorForType(String type) {
     switch (type) {
       case 'booking_created':
-        return const Color(0xFF2563EB);
+        return AppTheme.info;
       case 'booking_status':
       case 'booking_auto_completed':
-        return const Color(0xFF10B981);
+        return AppTheme.success;
       case 'booking_cancelled':
       case 'booking_auto_cancelled':
-        return const Color(0xFFEF4444);
+        return AppTheme.error;
       case 'payment':
-        return const Color(0xFFF59E0B);
+        return AppTheme.warning;
       case 'promo':
-        return const Color(0xFF8B5CF6);
+        return AppTheme.promo;
       case 'review':
-        return const Color(0xFFEC4899);
+        return AppTheme.reviewTint;
       case 'system':
-        return const Color(0xFF0EA5E9);
+        return AppTheme.systemInfo;
       default:
-        return const Color(0xFF64748B);
+        return AppTheme.neutral500;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text(
           'Notifications',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppTheme.onBackground,
             fontWeight: FontWeight.bold,
           ),
         ),
-        backgroundColor: Colors.white,
+        backgroundColor: AppTheme.surface,
         elevation: 0.5,
-        iconTheme: const IconThemeData(color: Color(0xFF0F172A)),
+        iconTheme: const IconThemeData(color: AppTheme.onBackground),
         actions: [
           Consumer<NotificationProvider>(
             builder: (context, provider, _) {
@@ -126,13 +128,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1F5F9),
+                      color: AppTheme.neutral100,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.notifications_off_outlined,
                       size: 48,
-                      color: Color(0xFF94A3B8),
+                      color: AppTheme.neutral400,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -141,13 +143,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF334155),
+                      color: AppTheme.onBackground,
                     ),
                   ),
                   const SizedBox(height: 6),
                   const Text(
                     'Your booking updates & alerts will appear here.',
-                    style: TextStyle(color: Color(0xFF64748B)),
+                    style: TextStyle(color: AppTheme.textSecondary),
                   ),
                 ],
               ),
@@ -185,15 +187,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
           provider.markAsRead(item.id);
         }
       },
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppConstants.radiusLg),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: item.isRead ? Colors.white : typeColor.withOpacity(0.04),
-          borderRadius: BorderRadius.circular(16),
+          color: item.isRead ? AppTheme.surface : typeColor.withOpacity(0.04),
+          borderRadius: BorderRadius.circular(AppConstants.radiusLg),
           border: Border.all(
             color: item.isRead
-                ? const Color(0xFFE2E8F0)
+                ? AppTheme.neutral200
                 : typeColor.withOpacity(0.3),
             width: item.isRead ? 1 : 1.5,
           ),
@@ -213,7 +215,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: typeColor.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppConstants.radiusMd),
               ),
               child: Icon(typeIcon, color: typeColor, size: 24),
             ),
@@ -232,7 +234,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             fontSize: 15,
                             fontWeight:
                                 item.isRead ? FontWeight.w600 : FontWeight.bold,
-                            color: const Color(0xFF0F172A),
+                            color: AppTheme.onBackground,
                           ),
                         ),
                       ),
@@ -252,7 +254,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     item.body,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF475569),
+                      color: AppTheme.textSecondary,
                       height: 1.4,
                     ),
                   ),
@@ -261,7 +263,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     _formatTime(item.createdAt),
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF94A3B8),
+                      color: AppTheme.neutral400,
                     ),
                   ),
                 ],

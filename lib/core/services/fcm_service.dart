@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import '../constants/app_constants.dart';
 import '../network/api_client.dart';
+import '../theme/app_theme.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -147,9 +149,11 @@ class FCMService {
               ),
             ],
           ),
-          backgroundColor: const Color(0xFF0F172A),
+          backgroundColor: AppTheme.neutral900,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMd),
+          ),
           duration: const Duration(seconds: 4),
         ),
       );

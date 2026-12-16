@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../theme/app_theme.dart';
 import '../../features/notification/providers/notification_provider.dart';
 
 class NotificationBellIconButton extends StatefulWidget {
@@ -49,7 +50,7 @@ class _NotificationBellIconButtonState extends State<NotificationBellIconButton>
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEF4444),
+                      color: AppTheme.error,
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 1.5),
                     ),

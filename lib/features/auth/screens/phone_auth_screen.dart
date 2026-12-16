@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_theme.dart';
 import '../providers/auth_provider.dart';
 
 class PhoneAuthScreen extends StatefulWidget {
@@ -81,7 +83,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Verification Failed: ${e.message}'),
-              backgroundColor: Colors.red,
+              backgroundColor: AppTheme.error,
             ),
           );
         },
@@ -96,7 +98,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('OTP Code sent to $formattedPhone'),
-              backgroundColor: const Color(0xFF10B981),
+              backgroundColor: AppTheme.success,
             ),
           );
         },
@@ -108,7 +110,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.toString()}'), backgroundColor: Colors.red),
+        SnackBar(content: Text('Error: ${e.toString()}'), backgroundColor: AppTheme.error),
       );
     }
   }
@@ -137,7 +139,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Invalid OTP Code. Please try again: ${e.toString()}'),
-          backgroundColor: Colors.red,
+          backgroundColor: AppTheme.error,
         ),
       );
     }
@@ -178,13 +180,13 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(authProvider.error!),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.error,
           ),
         );
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login error: ${e.toString()}'), backgroundColor: Colors.red),
+        SnackBar(content: Text('Login error: ${e.toString()}'), backgroundColor: AppTheme.error),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -197,12 +199,12 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
     final primaryColor = theme.primaryColor;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Color(0xFF1E293B)),
+          icon: const Icon(Icons.arrow_back_ios_new, color: AppTheme.onSurface),
           onPressed: () => context.pop(),
         ),
       ),
@@ -233,7 +235,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                   style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppTheme.onBackground,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -244,7 +246,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                       : 'We will send a 6-digit SMS OTP verification code to log in securely.',
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF64748B),
+                    color: AppTheme.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -256,14 +258,14 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F172A),
+                      color: AppTheme.onBackground,
                     ),
                     decoration: InputDecoration(
                       labelText: 'Phone Number',
                       hintText: '09 123 456 789',
                       prefixIcon: const Icon(Icons.phone_outlined),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppConstants.radiusLg),
                       ),
                       filled: true,
                       fillColor: Colors.white,
@@ -289,7 +291,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppConstants.radiusLg),
                         ),
                       ),
                       child: _isLoading
@@ -320,13 +322,13 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 10,
-                      color: Color(0xFF0F172A),
+                      color: AppTheme.onBackground,
                     ),
                     decoration: InputDecoration(
                       hintText: '••••••',
                       counterText: '',
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppConstants.radiusLg),
                       ),
                       filled: true,
                       fillColor: Colors.white,
@@ -354,7 +356,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                           style: TextStyle(
                             color: _timerSeconds == 0
                                 ? primaryColor
-                                : const Color(0xFF94A3B8),
+                                : AppTheme.neutral400,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -372,7 +374,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppConstants.radiusLg),
                         ),
                       ),
                       child: _isLoading

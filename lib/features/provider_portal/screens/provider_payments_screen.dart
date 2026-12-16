@@ -203,7 +203,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
               padding: const EdgeInsets.all(AppConstants.spaceLg),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [AppTheme.primary, Color(0xFF4338CA)],
+                  colors: [AppTheme.primary, AppTheme.primaryDark],
                 ),
                 borderRadius: BorderRadius.circular(AppConstants.radiusLg),
               ),

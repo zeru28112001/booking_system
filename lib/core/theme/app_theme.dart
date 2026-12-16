@@ -30,6 +30,24 @@ class AppTheme {
   static const Color info = Color(0xFF1E88E5);
   static const Color divider = Color(0xFFE0E0E0);
 
+  // ── Neutral scale ────────────────────────────────────────────────────────
+  /// Slate-based neutrals. Every screen must use these instead of raw hex.
+  static const Color neutral50 = Color(0xFFF8FAFC);
+  static const Color neutral100 = Color(0xFFF1F5F9);
+  static const Color neutral200 = Color(0xFFE2E8F0);
+  static const Color neutral300 = Color(0xFFCBD5E1);
+  static const Color neutral400 = Color(0xFF94A3B8);
+  static const Color neutral500 = Color(0xFF64748B);
+  static const Color neutral600 = Color(0xFF475569);
+  static const Color neutral700 = Color(0xFF334155);
+  static const Color neutral800 = Color(0xFF1E293B);
+  static const Color neutral900 = Color(0xFF0F172A);
+
+  // ── Extended semantics (notification / status accents) ──────────────────
+  static const Color promo = Color(0xFF8B5CF6);
+  static const Color reviewTint = Color(0xFFEC4899);
+  static const Color systemInfo = Color(0xFF0EA5E9);
+
   // ── Light theme ──────────────────────────────────────────────────────────
   static ThemeData get lightTheme {
     final base = ThemeData(
@@ -189,6 +207,49 @@ class AppTheme {
         color: divider,
         thickness: 1,
         space: 1,
+      ),
+      // ── Shared component themes ───────────────────────────────────────────
+      // Screens should inherit these instead of restyling every widget.
+      cardTheme: CardThemeData(
+        color: surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.radiusMd),
+          side: const BorderSide(color: divider),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        modalBackgroundColor: surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppConstants.radiusLg),
+          ),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.radiusLg),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: neutral800,
+        contentTextStyle: GoogleFonts.inter(
+          fontSize: 14,
+          color: onPrimary,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.radiusSm),
+        ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: primary),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.radiusPill),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
