@@ -14,7 +14,6 @@ import 'features/auth/data/services/auth_api_service.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/auth/screens/maintenance_screen.dart';
-import 'features/auth/screens/otp_screen.dart';
 import 'features/auth/screens/register_screen.dart';
 import 'features/auth/screens/splash_screen.dart';
 import 'features/booking/data/repositories/booking_repository_impl.dart';
@@ -179,13 +178,6 @@ final GoRouter _router = GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (ctx, s) => const NotificationScreen(),
-    ),
-    GoRoute(
-      path: '/otp',
-      builder: (context, state) {
-        final phone = state.uri.queryParameters['phone'] ?? '';
-        return OtpScreen(phone: phone);
-      },
     ),
     GoRoute(
       path: '/home',

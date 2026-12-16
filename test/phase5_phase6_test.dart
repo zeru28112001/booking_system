@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'test_config.dart';
+
 import 'package:booking_system/features/profile/data/models/profile_model.dart';
 import 'package:booking_system/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:booking_system/features/profile/data/services/profile_api_service.dart';
@@ -39,7 +41,7 @@ void main() {
       expect(decoded.rating, 5.0);
     });
 
-    test('ReviewRepositoryImpl submit & retrieve reviews', () async {
+    integrationTest('ReviewRepositoryImpl submit & retrieve reviews', () async {
       final repo = ReviewRepositoryImpl(
         reviewApiService: ReviewApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
@@ -61,7 +63,7 @@ void main() {
       expect(list.first.comment, 'Great work');
     });
 
-    test('ReviewProvider state management', () async {
+    integrationTest('ReviewProvider state management', () async {
       final repo = ReviewRepositoryImpl(
         reviewApiService: ReviewApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
@@ -108,7 +110,7 @@ void main() {
       expect(decoded.notificationsEnabled, true);
     });
 
-    test('ProfileRepositoryImpl fetch and update profile', () async {
+    integrationTest('ProfileRepositoryImpl fetch and update profile', () async {
       final repo = ProfileRepositoryImpl(
         profileApiService: ProfileApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
@@ -127,7 +129,7 @@ void main() {
       expect(updated.email, 'susu@gmail.com');
     });
 
-    test('ProfileProvider fetch and update preferences', () async {
+    integrationTest('ProfileProvider fetch and update preferences', () async {
       final repo = ProfileRepositoryImpl(
         profileApiService: ProfileApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),

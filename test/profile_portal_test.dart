@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'test_config.dart';
+
 import 'package:booking_system/core/network/api_client.dart';
 import 'package:booking_system/features/admin_portal/providers/admin_portal_provider.dart';
 import 'package:booking_system/features/provider_portal/data/repositories/provider_portal_repository_impl.dart';
@@ -16,7 +18,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
     });
 
-    test('ProviderPortalProvider update shop profile', () async {
+    integrationTest('ProviderPortalProvider update shop profile', () async {
       final repo = ProviderPortalRepositoryImpl(
         providerPortalApiService: ProviderPortalApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
@@ -49,7 +51,7 @@ void main() {
       expect(provider.profile?.address, 'No. 99, Pyay Rd, Yangon');
     });
 
-    test('AdminPortalProvider profile & metrics information', () {
+    integrationTest('AdminPortalProvider profile & metrics information', () {
       final adminProvider = AdminPortalProvider();
       final metrics = adminProvider.metrics;
 

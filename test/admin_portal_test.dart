@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_config.dart';
+
 import 'package:booking_system/features/admin_portal/providers/admin_portal_provider.dart';
 import 'package:booking_system/features/auth/data/models/user_model.dart';
 
@@ -7,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Phase 9 - Admin Portal & Account Isolation Tests', () {
-    test('AdminPortalProvider loads pending verifications & metrics', () async {
+    integrationTest('AdminPortalProvider loads pending verifications & metrics', () async {
       final provider = AdminPortalProvider();
       await provider.fetchAdminData();
 
@@ -18,7 +20,7 @@ void main() {
       expect(provider.metrics['total_providers'], greaterThan(0));
     });
 
-    test('Admin approval of pending provider (FR-16)', () async {
+    integrationTest('Admin approval of pending provider (FR-16)', () async {
       final provider = AdminPortalProvider();
       await provider.fetchAdminData();
 
@@ -33,7 +35,7 @@ void main() {
       expect(provider.pendingProviders.any((p) => p.id == target.id), false);
     });
 
-    test('Admin rejection of pending provider (FR-16)', () async {
+    integrationTest('Admin rejection of pending provider (FR-16)', () async {
       final provider = AdminPortalProvider();
       await provider.fetchAdminData();
 

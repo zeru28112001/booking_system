@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'test_config.dart';
+
 import 'package:booking_system/core/network/api_client.dart';
 import 'package:booking_system/features/auth/data/models/user_model.dart';
 import 'package:booking_system/features/auth/data/repositories/auth_repository_impl.dart';
@@ -31,7 +33,7 @@ void main() {
       expect(provider.role, 'provider');
     });
 
-    test('AuthProvider register with role', () async {
+    integrationTest('AuthProvider register with role', () async {
       final apiClient = ApiClient(baseUrl: 'http://localhost');
       final authRepo = AuthRepositoryImpl(
         authApiService: AuthApiService(apiClient: apiClient),

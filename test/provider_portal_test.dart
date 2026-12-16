@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'test_config.dart';
+
 import 'package:booking_system/core/network/api_client.dart';
 import 'package:booking_system/features/provider/domain/entities/service.dart';
 import 'package:booking_system/features/provider_portal/data/models/provider_profile_model.dart';
@@ -61,7 +63,7 @@ void main() {
       expect(decoded.specialties.length, 2);
     });
 
-    test('ProviderPortalRepositoryImpl services and staff CRUD', () async {
+    integrationTest('ProviderPortalRepositoryImpl services and staff CRUD', () async {
       final repo = ProviderPortalRepositoryImpl(
         providerPortalApiService: ProviderPortalApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
@@ -104,7 +106,7 @@ void main() {
       expect(updatedStaff.first.name, 'Nilar');
     });
 
-    test('ProviderPortalProvider state transitions & revenue', () async {
+    integrationTest('ProviderPortalProvider state transitions & revenue', () async {
       final repo = ProviderPortalRepositoryImpl(
         providerPortalApiService: ProviderPortalApiService(
           apiClient: ApiClient(baseUrl: 'http://localhost'),
