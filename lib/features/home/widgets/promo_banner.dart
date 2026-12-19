@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import '../../admin_portal/data/models/promo_banner_model.dart';
 
 /// Single Promo Banner strip widget.
@@ -283,12 +285,17 @@ class _PromoBannerCarouselState extends State<PromoBannerCarousel> {
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    child: PromoBanner(
-                      title: banner.title,
-                      subtitle: banner.subtitle,
-                      icon: _resolveIcon(banner.iconName),
-                      imageUrl: banner.imageUrl,
-                      onTap: () => widget.onBannerTap?.call(banner),
+                    child: Builder(
+                      builder: (context) {
+                        final lang = context.watch<AppLanguageProvider>().languageCode;
+                        return PromoBanner(
+                          title: banner.getLocalizedTitle(lang),
+                          subtitle: banner.getLocalizedSubtitle(lang),
+                          icon: _resolveIcon(banner.iconName),
+                          imageUrl: banner.imageUrl,
+                          onTap: () => widget.onBannerTap?.call(banner),
+                        );
+                      },
                     ),
                   ),
                 );

@@ -63,6 +63,7 @@ class ProviderPortalApiService {
   Future<ServiceModel> addService(Service service) async {
     final data = await apiClient.post('/provider-portal/services', body: {
       'name': service.name,
+      'name_mm': service.nameMm,
       'group': service.group,
       'price': service.price,
       'durationMinutes': service.durationMinutes,
@@ -76,6 +77,7 @@ class ProviderPortalApiService {
   Future<ServiceModel> updateService(Service service) async {
     final data = await apiClient.put('/provider-portal/services/${service.id}', body: {
       'name': service.name,
+      'name_mm': service.nameMm,
       'group': service.group,
       'price': service.price,
       'durationMinutes': service.durationMinutes,
@@ -103,7 +105,9 @@ class ProviderPortalApiService {
   Future<ServiceGroupModel> createServiceGroup(ServiceGroup group) async {
     final data = await apiClient.post('/provider-portal/service-groups', body: {
       'name': group.name,
+      'name_mm': group.nameMm,
       'description': group.description,
+      'description_mm': group.descriptionMm,
       'iconName': group.iconName,
       'sortOrder': group.sortOrder,
     });
@@ -116,7 +120,9 @@ class ProviderPortalApiService {
   Future<ServiceGroupModel> updateServiceGroup(ServiceGroup group) async {
     final data = await apiClient.put('/provider-portal/service-groups/${group.id}', body: {
       'name': group.name,
+      'name_mm': group.nameMm,
       'description': group.description,
+      'description_mm': group.descriptionMm,
       'iconName': group.iconName,
       'sortOrder': group.sortOrder,
       'isActive': group.isActive,

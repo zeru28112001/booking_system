@@ -19,6 +19,7 @@ class ServiceFormSheet extends StatefulWidget {
 class _ServiceFormSheetState extends State<ServiceFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameController;
+  late TextEditingController _nameMmController;
   late TextEditingController _priceController;
   late TextEditingController _durationController;
   late TextEditingController _groupController;
@@ -28,6 +29,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
     super.initState();
     final s = widget.service;
     _nameController = TextEditingController(text: s?.name ?? '');
+    _nameMmController = TextEditingController(text: s?.nameMm ?? '');
     _priceController = TextEditingController(text: s != null ? s.price.toString() : '');
     _durationController = TextEditingController(text: s != null ? s.durationMinutes.toString() : '45');
     _groupController = TextEditingController(text: s?.group ?? 'General');
@@ -36,6 +38,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
   @override
   void dispose() {
     _nameController.dispose();
+    _nameMmController.dispose();
     _priceController.dispose();
     _durationController.dispose();
     _groupController.dispose();
@@ -50,6 +53,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
     final service = Service(
       id: widget.service?.id ?? '',
       name: _nameController.text.trim(),
+      nameMm: _nameMmController.text.trim().isEmpty ? null : _nameMmController.text.trim(),
       group: _groupController.text.trim(),
       price: int.parse(_priceController.text.trim()),
       durationMinutes: int.parse(_durationController.text.trim()),
@@ -103,6 +107,12 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
                 label: 'Service Title (e.g. Haircut & Styling)',
                 prefixIcon: Icons.content_cut_rounded,
                 validator: (val) => val == null || val.trim().isEmpty ? 'Service title is required' : null,
+              ),
+              const SizedBox(height: AppConstants.spaceMd),
+              AppTextField(
+                controller: _nameMmController,
+                label: 'Service Title (Myanmar)',
+                prefixIcon: Icons.translate_rounded,
               ),
               const SizedBox(height: AppConstants.spaceMd),
               Row(

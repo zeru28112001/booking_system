@@ -3,6 +3,8 @@ class PromoBannerModel {
     required this.id,
     required this.title,
     required this.subtitle,
+    this.titleMm,
+    this.subtitleMm,
     this.iconName = 'local_offer',
     this.imageUrl,
     this.targetCategoryId,
@@ -13,6 +15,8 @@ class PromoBannerModel {
   final String id;
   final String title;
   final String subtitle;
+  final String? titleMm;
+  final String? subtitleMm;
   final String iconName;
   final String? imageUrl;
   final String? targetCategoryId;
@@ -24,6 +28,8 @@ class PromoBannerModel {
       id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
       title: json['title'] as String? ?? '',
       subtitle: json['subtitle'] as String? ?? '',
+      titleMm: json['title_mm'] as String? ?? json['titleMm'] as String?,
+      subtitleMm: json['subtitle_mm'] as String? ?? json['subtitleMm'] as String?,
       iconName: json['iconName'] as String? ?? json['icon_name'] as String? ?? 'local_offer',
       imageUrl: json['imageUrl'] as String?,
       targetCategoryId: json['targetCategoryId'] as String?,
@@ -32,11 +38,29 @@ class PromoBannerModel {
     );
   }
 
+  String getLocalizedTitle(String langCode) {
+    if ((langCode == 'my' || langCode == 'mm' || langCode.toLowerCase().contains('myanmar')) &&
+        titleMm != null && titleMm!.isNotEmpty) {
+      return titleMm!;
+    }
+    return title;
+  }
+
+  String getLocalizedSubtitle(String langCode) {
+    if ((langCode == 'my' || langCode == 'mm' || langCode.toLowerCase().contains('myanmar')) &&
+        subtitleMm != null && subtitleMm!.isNotEmpty) {
+      return subtitleMm!;
+    }
+    return subtitle;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       if (id.isNotEmpty) 'id': id,
       'title': title,
       'subtitle': subtitle,
+      'title_mm': titleMm,
+      'subtitle_mm': subtitleMm,
       'iconName': iconName,
       'imageUrl': imageUrl,
       'targetCategoryId': targetCategoryId,
@@ -49,6 +73,8 @@ class PromoBannerModel {
     String? id,
     String? title,
     String? subtitle,
+    String? titleMm,
+    String? subtitleMm,
     String? iconName,
     String? imageUrl,
     String? targetCategoryId,

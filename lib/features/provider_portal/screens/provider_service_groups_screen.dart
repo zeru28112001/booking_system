@@ -35,7 +35,9 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
 
   void _openGroupDialog([ServiceGroup? group]) {
     final nameController = TextEditingController(text: group?.name ?? '');
+    final nameMmController = TextEditingController(text: group?.nameMm ?? '');
     final descController = TextEditingController(text: group?.description ?? '');
+    final descMmController = TextEditingController(text: group?.descriptionMm ?? '');
     String selectedIcon = group?.iconName ?? 'spa';
     final formKey = GlobalKey<FormState>();
 
@@ -78,9 +80,21 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
                       AppTextField(
+                        controller: nameMmController,
+                        label: 'Group Name (Myanmar)',
+                        prefixIcon: Icons.translate_rounded,
+                      ),
+                      const SizedBox(height: AppConstants.spaceMd),
+                      AppTextField(
                         controller: descController,
                         label: 'Description (Optional)',
                         prefixIcon: Icons.description_outlined,
+                      ),
+                      const SizedBox(height: AppConstants.spaceMd),
+                      AppTextField(
+                        controller: descMmController,
+                        label: 'Description (Myanmar)',
+                        prefixIcon: Icons.translate_rounded,
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
                       Text(
@@ -138,7 +152,9 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
                                 id: group?.id ?? '',
                                 providerId: group?.providerId ?? '',
                                 name: nameController.text.trim(),
+                                nameMm: nameMmController.text.trim().isEmpty ? null : nameMmController.text.trim(),
                                 description: descController.text.trim(),
+                                descriptionMm: descMmController.text.trim().isEmpty ? null : descMmController.text.trim(),
                                 iconName: selectedIcon,
                               );
                               final messenger = ScaffoldMessenger.of(context);
