@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:booking_system/features/provider/domain/entities/service.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -104,14 +105,14 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _nameController,
-                label: 'Service Title (e.g. Haircut & Styling)',
+                label: context.read<AppLanguageProvider>().translateText('Service Title (e.g. Haircut & Styling)'),
                 prefixIcon: Icons.content_cut_rounded,
                 validator: (val) => val == null || val.trim().isEmpty ? 'Service title is required' : null,
               ),
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _nameMmController,
-                label: 'Service Title (Myanmar)',
+                label: context.read<AppLanguageProvider>().translateText('Service Title (Myanmar)'),
                 prefixIcon: Icons.translate_rounded,
               ),
               const SizedBox(height: AppConstants.spaceMd),
@@ -120,7 +121,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
                   Expanded(
                     child: AppTextField(
                       controller: _priceController,
-                      label: 'Price (MMK)',
+                      label: context.read<AppLanguageProvider>().translateText('Price (MMK)'),
                       prefixIcon: Icons.payments_outlined,
                       keyboardType: TextInputType.number,
                       validator: (val) {
@@ -134,7 +135,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
                   Expanded(
                     child: AppTextField(
                       controller: _durationController,
-                      label: 'Duration (Mins)',
+                      label: context.read<AppLanguageProvider>().translateText('Duration (Mins)'),
                       prefixIcon: Icons.timer_outlined,
                       keyboardType: TextInputType.number,
                       validator: (val) {
@@ -163,7 +164,7 @@ class _ServiceFormSheetState extends State<ServiceFormSheet> {
                   return DropdownButtonFormField<String>(
                     initialValue: currentValue,
                     decoration: InputDecoration(
-                      labelText: 'Service Group',
+                      labelText: context.read<AppLanguageProvider>().translateText('Service Group'),
                       prefixIcon: const Icon(Icons.category_outlined, color: AppTheme.textSecondary),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppConstants.radiusMd),

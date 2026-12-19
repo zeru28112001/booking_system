@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -53,23 +55,23 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
             children: [
               TextField(
                 controller: nameController,
-                decoration: const InputDecoration(labelText: 'Shop / Business Name'),
+                decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Shop / Business Name')),
               ),
               const SizedBox(height: AppConstants.spaceSm),
               TextField(
                 controller: categoryController,
-                decoration: const InputDecoration(labelText: 'Category'),
+                decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Category')),
               ),
               const SizedBox(height: AppConstants.spaceSm),
               TextField(
                 controller: phoneController,
-                decoration: const InputDecoration(labelText: 'Business Phone'),
+                decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Business Phone')),
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: AppConstants.spaceSm),
               TextField(
                 controller: addressController,
-                decoration: const InputDecoration(labelText: 'Shop Address'),
+                decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Shop Address')),
               ),
               const SizedBox(height: AppConstants.spaceSm),
               TextField(
@@ -107,8 +109,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
               if (latController.text.isNotEmpty && lngController.text.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0),
-                  child: Text(
-                    'Location selected: ${latController.text}, ${lngController.text}',
+                  child: LocalizedText('Location selected: ${latController.text}, ${lngController.text}',
                     style: const TextStyle(fontSize: 12, color: Colors.grey),
                   ),
                 ),
@@ -158,9 +159,8 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        title: const Text('Submit for Admin Approval?'),
-        content: Text(
-          'Changing your business profile settings ($changeDescription) requires Admin approval before taking effect.\n\n'
+        title: const LocalizedText('Submit for Admin Approval?'),
+        content: LocalizedText('Changing your business profile settings ($changeDescription) requires Admin approval before taking effect.\n\n'
           'Would you like to submit this change request to the Administrator now?',
         ),
         actions: [
@@ -181,7 +181,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
       if (context.mounted && success) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Change request submitted to Admin for approval!'),
+            content: LocalizedText('Change request submitted to Admin for approval!'),
             backgroundColor: AppTheme.primary,
           ),
         );
@@ -200,8 +200,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
       context: context,
       builder: (dialogCtx) => AlertDialog(
         title: Text(lang.translate('confirm_status_change')),
-        content: Text(
-          '${lang.translate('store_status')}: $statusText\n\n'
+        content: LocalizedText('${lang.translate('store_status')}: $statusText\n\n'
           '${newStatus ? "Customers will now be able to book services with your shop." : "When set to Busy / Offline, customers will not be able to make new bookings."}',
         ),
         actions: [
@@ -252,7 +251,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
 
           final p = provider.profile;
           if (p == null) {
-            return const Center(child: Text('Failed to load profile.'));
+            return const Center(child: LocalizedText('Failed to load profile.'));
           }
 
           return SingleChildScrollView(
@@ -339,8 +338,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                                   children: [
                                     const Icon(Icons.star_rounded, size: 16, color: Colors.amber),
                                     const SizedBox(width: 4),
-                                    Text(
-                                      '${p.rating} (${p.reviewCount} ${langProvider.translate("reviews")})',
+                                    LocalizedText('${p.rating} (${p.reviewCount} ${langProvider.translate("reviews")})',
                                       style: theme.textTheme.bodySmall,
                                     ),
                                   ],
@@ -438,7 +436,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                           if (!val && !p.isHomeService) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('At least one service mode (Storefront Shop or Home Service) must remain active!'),
+                                content: LocalizedText('At least one service mode (Storefront Shop or Home Service) must remain active!'),
                                 backgroundColor: Colors.red,
                               ),
                             );
@@ -475,7 +473,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                           if (!val && !p.isShop) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('At least one service mode (Storefront Shop or Home Service) must remain active!'),
+                                content: LocalizedText('At least one service mode (Storefront Shop or Home Service) must remain active!'),
                                 backgroundColor: Colors.red,
                               ),
                             );
@@ -567,7 +565,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                               },
                               child: Row(
                                 children: [
-                                  const Text('🇬🇧 ', style: TextStyle(fontSize: 18)),
+                                  const LocalizedText('🇬🇧 ', style: TextStyle(fontSize: 18)),
                                   Text(langProvider.translate('english')),
                                   if (!langProvider.isMyanmar) ...[
                                     const Spacer(),
@@ -584,7 +582,7 @@ class _ProviderProfileScreenState extends State<ProviderProfileScreen> {
                               },
                               child: Row(
                                 children: [
-                                  const Text('🇲🇲 ', style: TextStyle(fontSize: 18)),
+                                  const LocalizedText('🇲🇲 ', style: TextStyle(fontSize: 18)),
                                   Text(langProvider.translate('myanmar')),
                                   if (langProvider.isMyanmar) ...[
                                     const Spacer(),

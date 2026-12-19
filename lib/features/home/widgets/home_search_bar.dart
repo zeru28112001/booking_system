@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
@@ -49,7 +51,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
           suffixIcon: IconButton(
             icon: const Icon(Icons.arrow_forward_rounded, size: 20, color: AppTheme.primary),
             onPressed: () => _onSearch(_controller.text),
-            tooltip: 'Search',
+            tooltip: context.read<AppLanguageProvider>().translateText('Search'),
           ),
           border: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(horizontal: AppConstants.spaceMd, vertical: 12),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -78,7 +80,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('System Controls & Settings'),
+        title: const LocalizedText('System Controls & Settings'),
       ),
       body: Consumer<AdminPortalProvider>(
         builder: (context, admin, _) {
@@ -89,14 +91,14 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Customer & Provider Support Contact', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  LocalizedText('Customer & Provider Support Contact', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: AppConstants.spaceSm),
                   TextFormField(
                     controller: _phoneController,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'Support Phone Helpline',
-                      hintText: 'e.g. 09 123 456 780',
+                    decoration: InputDecoration(
+                      labelText: context.read<AppLanguageProvider>().translateText('Support Phone Helpline'),
+                      hintText: context.read<AppLanguageProvider>().translateText('e.g. 09 123 456 780'),
                       prefixIcon: Icon(Icons.phone_outlined),
                     ),
                     validator: (val) => (val == null || val.trim().isEmpty) ? 'Please enter support phone' : null,
@@ -105,21 +107,21 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      labelText: 'Support Email Address',
-                      hintText: 'e.g. support@bookingsystem.mm',
+                    decoration: InputDecoration(
+                      labelText: context.read<AppLanguageProvider>().translateText('Support Email Address'),
+                      hintText: context.read<AppLanguageProvider>().translateText('e.g. support@bookingsystem.mm'),
                       prefixIcon: Icon(Icons.email_outlined),
                     ),
                     validator: (val) => (val == null || val.trim().isEmpty) ? 'Please enter support email' : null,
                   ),
                   const SizedBox(height: AppConstants.spaceLg),
 
-                  Text('System Operational Mode', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                  LocalizedText('System Operational Mode', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: AppConstants.spaceSm),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Platform Maintenance Mode', style: TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: const Text('Temporarily pause customer booking transactions for scheduled maintenance'),
+                    title: const LocalizedText('Platform Maintenance Mode', style: TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: const LocalizedText('Temporarily pause customer booking transactions for scheduled maintenance'),
                     value: _isMaintenanceMode,
                     activeColor: AppTheme.warning,
                     onChanged: (val) => setState(() => _isMaintenanceMode = val),
@@ -128,7 +130,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
 
                   ElevatedButton.icon(
                     icon: const Icon(Icons.save_rounded),
-                    label: const Text('Save System Settings'),
+                    label: const LocalizedText('Save System Settings'),
                     onPressed: _saveSettings,
                   ),
                   const SizedBox(height: AppConstants.spaceXl),
@@ -137,7 +139,7 @@ class _AdminSettingsScreenState extends State<AdminSettingsScreen> {
                   const SizedBox(height: AppConstants.spaceLg),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.logout_rounded, color: AppTheme.error),
-                    label: const Text('Logout Admin Session', style: TextStyle(color: AppTheme.error)),
+                    label: const LocalizedText('Logout Admin Session', style: TextStyle(color: AppTheme.error)),
                     style: OutlinedButton.styleFrom(side: const BorderSide(color: AppTheme.error)),
                     onPressed: () async {
                       final authProvider = context.read<AuthProvider>();

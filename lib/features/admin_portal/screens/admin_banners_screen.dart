@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -69,23 +71,23 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                     children: [
                       TextField(
                         controller: titleController,
-                        decoration: const InputDecoration(
-                          labelText: 'Title *',
-                          hintText: 'e.g. Glow Up Weekend',
+                        decoration: InputDecoration(
+                          labelText: context.read<AppLanguageProvider>().translateText('Title *'),
+                          hintText: context.read<AppLanguageProvider>().translateText('e.g. Glow Up Weekend'),
                           prefixIcon: Icon(Icons.title_rounded),
                         ),
                       ),
                       const SizedBox(height: AppConstants.spaceSm),
                       TextField(
                         controller: subtitleController,
-                        decoration: const InputDecoration(
-                          labelText: 'Subtitle / Promotion Offer *',
-                          hintText: 'e.g. Free Hair Spa with any Hair Color',
+                        decoration: InputDecoration(
+                          labelText: context.read<AppLanguageProvider>().translateText('Subtitle / Promotion Offer *'),
+                          hintText: context.read<AppLanguageProvider>().translateText('e.g. Free Hair Spa with any Hair Color'),
                           prefixIcon: Icon(Icons.subtitles_rounded),
                         ),
                       ),
                       const SizedBox(height: AppConstants.spaceSm),
-                      Text('Icon Identifier', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+                      LocalizedText('Icon Identifier', style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
                       DropdownButtonFormField<String>(
                         initialValue: iconPresets.any((element) => element['name'] == selectedIcon) ? selectedIcon : 'local_offer',
@@ -112,9 +114,9 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                       const SizedBox(height: AppConstants.spaceSm),
                       TextField(
                         controller: imageUrlController,
-                        decoration: const InputDecoration(
-                          labelText: 'Image URL (Optional)',
-                          hintText: 'https://example.com/banner.jpg',
+                        decoration: InputDecoration(
+                          labelText: context.read<AppLanguageProvider>().translateText('Image URL (Optional)'),
+                          hintText: context.read<AppLanguageProvider>().translateText('https://example.com/banner.jpg'),
                           prefixIcon: Icon(Icons.image_rounded),
                         ),
                       ),
@@ -122,16 +124,16 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                       TextField(
                         controller: sortOrderController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'Display Sort Order',
-                          hintText: '0, 1, 2...',
+                        decoration: InputDecoration(
+                          labelText: context.read<AppLanguageProvider>().translateText('Display Sort Order'),
+                          hintText: context.read<AppLanguageProvider>().translateText('0, 1, 2...'),
                           prefixIcon: Icon(Icons.format_list_numbered_rounded),
                         ),
                       ),
                       const SizedBox(height: AppConstants.spaceSm),
                       SwitchListTile(
-                        title: const Text('Active Banner'),
-                        subtitle: const Text('Show on consumer home screen'),
+                        title: const LocalizedText('Active Banner'),
+                        subtitle: const LocalizedText('Show on consumer home screen'),
                         value: isActive,
                         activeThumbColor: AppTheme.primary,
                         onChanged: (val) => setDialogState(() => isActive = val),
@@ -144,7 +146,7 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
               actions: [
                 TextButton(
                   onPressed: isSubmitting ? null : () => Navigator.pop(dialogContext),
-                  child: const Text('Cancel'),
+                  child: const LocalizedText('Cancel'),
                 ),
                 ElevatedButton(
                   onPressed: isSubmitting
@@ -154,7 +156,7 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                           final subtitle = subtitleController.text.trim();
                           if (title.isEmpty || subtitle.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Please provide both Title and Subtitle.')),
+                              const SnackBar(content: LocalizedText('Please provide both Title and Subtitle.')),
                             );
                             return;
                           }
@@ -208,12 +210,12 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Promo Banner'),
-        content: Text('Are you sure you want to delete "${banner.title}"? This action cannot be undone.'),
+        title: const LocalizedText('Delete Promo Banner'),
+        content: LocalizedText('Are you sure you want to delete "${banner.title}"? This action cannot be undone.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const LocalizedText('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
@@ -229,7 +231,7 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                 );
               }
             },
-            child: const Text('Delete'),
+            child: const LocalizedText('Delete'),
           ),
         ],
       ),
@@ -298,13 +300,11 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Home Screen Promo Banners',
+                        const LocalizedText('Home Screen Promo Banners',
                           style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          '${banners.where((b) => b.isActive).length} Active · ${banners.length} Total Banners',
+                        LocalizedText('${banners.where((b) => b.isActive).length} Active · ${banners.length} Total Banners',
                           style: TextStyle(color: Colors.white.withAlpha(220), fontSize: 13),
                         ),
                       ],
@@ -327,7 +327,7 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
             ),
             const SizedBox(height: AppConstants.spaceLg),
 
-              Text('All Banners (${banners.length})', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              LocalizedText('All Banners (${banners.length})', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
               const SizedBox(height: AppConstants.spaceSm),
 
               if (adminProvider.isLoading && banners.isEmpty)
@@ -348,13 +348,11 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                     children: [
                       Icon(Icons.view_carousel_outlined, size: 56, color: AppTheme.textSecondary.withAlpha(100)),
                       const SizedBox(height: AppConstants.spaceSm),
-                      const Text(
-                        'No promo banners available',
+                      const LocalizedText('No promo banners available',
                         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        'Click "+ Add Banner" to create a new banner offer.',
+                      const LocalizedText('Click "+ Add Banner" to create a new banner offer.',
                         style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
                       ),
                     ],
@@ -441,8 +439,7 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                                     color: Colors.black.withAlpha(50),
                                     borderRadius: BorderRadius.circular(AppConstants.radiusSm),
                                   ),
-                                  child: Text(
-                                    'Order: ${banner.sortOrder}',
+                                  child: LocalizedText('Order: ${banner.sortOrder}',
                                     style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -482,12 +479,12 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
                                 IconButton(
                                   icon: const Icon(Icons.edit_outlined, color: AppTheme.primary),
                                   onPressed: () => _showBannerDialog(existingBanner: banner),
-                                  tooltip: 'Edit Banner',
+                                  tooltip: context.read<AppLanguageProvider>().translateText('Edit Banner'),
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.delete_outline_rounded, color: AppTheme.error),
                                   onPressed: () => _showDeleteDialog(banner),
-                                  tooltip: 'Delete Banner',
+                                  tooltip: context.read<AppLanguageProvider>().translateText('Delete Banner'),
                                 ),
                               ],
                             ),
@@ -507,12 +504,12 @@ class _AdminBannersScreenState extends State<AdminBannersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Promo Banners Management'),
+        title: const LocalizedText('Promo Banners Management'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             onPressed: () => adminProvider.fetchBanners(),
-            tooltip: 'Refresh Banners',
+            tooltip: context.read<AppLanguageProvider>().translateText('Refresh Banners'),
           ),
         ],
       ),

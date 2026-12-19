@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -14,15 +16,14 @@ class AdminProfileScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Admin Password & Security'),
+        title: const LocalizedText('Admin Password & Security'),
         content: const Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Super Admin security policy is active.'),
+            LocalizedText('Super Admin security policy is active.'),
             SizedBox(height: 8),
-            Text(
-              'To update security tokens or administrative credentials, contact your platform infrastructure team.',
+            LocalizedText('To update security tokens or administrative credentials, contact your platform infrastructure team.',
               style: TextStyle(fontSize: 13, color: AppTheme.textSecondary),
             ),
           ],
@@ -30,7 +31,7 @@ class AdminProfileScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
+            child: const LocalizedText('Close'),
           ),
         ],
       ),
@@ -45,7 +46,7 @@ class AdminProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Admin Account & Profile'),
+        title: const LocalizedText('Admin Account & Profile'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppConstants.spaceMd),
@@ -72,8 +73,7 @@ class AdminProfileScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'System Administrator',
+                        LocalizedText('System Administrator',
                           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 2),
@@ -83,14 +83,12 @@ class AdminProfileScreen extends StatelessWidget {
                             color: AppTheme.primary.withAlpha(25),
                             borderRadius: BorderRadius.circular(AppConstants.radiusSm),
                           ),
-                          child: const Text(
-                            'SUPER ADMIN',
+                          child: const LocalizedText('SUPER ADMIN',
                             style: TextStyle(color: AppTheme.primary, fontSize: 10, fontWeight: FontWeight.bold),
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(
-                          'admin@booklocal.com · 09 000 000 000',
+                        LocalizedText('admin@booklocal.com · 09 000 000 000',
                           style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                         ),
                       ],
@@ -102,7 +100,7 @@ class AdminProfileScreen extends StatelessWidget {
             const SizedBox(height: AppConstants.spaceLg),
 
             // Platform Governance & Metrics
-            Text('Platform Infrastructure', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            LocalizedText('Platform Infrastructure', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: AppConstants.spaceSm),
             Container(
               padding: const EdgeInsets.all(AppConstants.spaceMd),
@@ -113,26 +111,26 @@ class AdminProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _buildInfoRow(context, label: 'App Version', value: 'v1.0.0+1 (Clean Architecture)'),
+                  _buildInfoRow(context, label: context.read<AppLanguageProvider>().translateText('App Version'), value: 'v1.0.0+1 (Clean Architecture)'),
                   const Divider(height: 20),
-                  _buildInfoRow(context, label: 'Backend API Status', value: 'Mock Engine (Active)'),
+                  _buildInfoRow(context, label: context.read<AppLanguageProvider>().translateText('Backend API Status'), value: 'Mock Engine (Active)'),
                   const Divider(height: 20),
-                  _buildInfoRow(context, label: 'Total Registered Providers', value: '${metrics['total_providers'] ?? 0} Shops'),
+                  _buildInfoRow(context, label: context.read<AppLanguageProvider>().translateText('Total Registered Providers'), value: '${metrics['total_providers'] ?? 0} Shops'),
                   const Divider(height: 20),
-                  _buildInfoRow(context, label: 'Pending Verification Queue', value: '${metrics['pending_verifications'] ?? 0} Pending'),
+                  _buildInfoRow(context, label: context.read<AppLanguageProvider>().translateText('Pending Verification Queue'), value: '${metrics['pending_verifications'] ?? 0} Pending'),
                 ],
               ),
             ),
             const SizedBox(height: AppConstants.spaceLg),
 
             // Security & Controls
-            Text('Security & System Controls', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            LocalizedText('Security & System Controls', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: AppConstants.spaceSm),
             _buildSettingTile(
               context,
               icon: Icons.view_carousel_rounded,
-              title: 'Promo Banners Management',
-              subtitle: 'Create, edit, toggle, or delete home screen promo offers',
+              title: context.read<AppLanguageProvider>().translateText('Promo Banners Management'),
+              subtitle: context.read<AppLanguageProvider>().translateText('Create, edit, toggle, or delete home screen promo offers'),
               onTap: () {
                 Navigator.push(
                   context,
@@ -143,25 +141,25 @@ class AdminProfileScreen extends StatelessWidget {
             _buildSettingTile(
               context,
               icon: Icons.shield_outlined,
-              title: 'Verification Policy Settings',
-              subtitle: 'FR-16 automated document checks and approval rules',
+              title: context.read<AppLanguageProvider>().translateText('Verification Policy Settings'),
+              subtitle: context.read<AppLanguageProvider>().translateText('FR-16 automated document checks and approval rules'),
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Verification rules are operating on standard policy.')),
+                  const SnackBar(content: LocalizedText('Verification rules are operating on standard policy.')),
                 );
               },
             ),
             _buildSettingTile(
               context,
               icon: Icons.lock_outline_rounded,
-              title: 'Security Credentials',
-              subtitle: 'Manage admin authentication keys and passwords',
+              title: context.read<AppLanguageProvider>().translateText('Security Credentials'),
+              subtitle: context.read<AppLanguageProvider>().translateText('Manage admin authentication keys and passwords'),
               onTap: () => _showChangePasswordDialog(context),
             ),
             const SizedBox(height: AppConstants.spaceLg),
 
             // Logout Action
-            Text('Account Session', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            LocalizedText('Account Session', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: AppConstants.spaceSm),
             Material(
               color: AppTheme.surface,
@@ -171,7 +169,7 @@ class AdminProfileScreen extends StatelessWidget {
               ),
               child: ListTile(
                 leading: const Icon(Icons.logout_rounded, color: AppTheme.error),
-                title: const Text('Logout Admin Portal', style: TextStyle(color: AppTheme.error, fontWeight: FontWeight.bold)),
+                title: const LocalizedText('Logout Admin Portal', style: TextStyle(color: AppTheme.error, fontWeight: FontWeight.bold)),
                 onTap: () async {
                   final auth = context.read<AuthProvider>();
                   final router = GoRouter.of(context);

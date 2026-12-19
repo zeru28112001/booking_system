@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_button.dart';
@@ -87,7 +86,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.home_rounded),
-            tooltip: 'Go Home',
+            tooltip: context.read<AppLanguageProvider>().translateText('Go Home'),
             onPressed: () => context.go('/home'),
           ),
         ],
@@ -111,8 +110,8 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
           if (current == null) {
             return AppEmptyState(
               icon: Icons.event_busy_outlined,
-              title: 'Booking not found',
-              subtitle: 'This booking may have been removed.',
+              title: context.read<AppLanguageProvider>().translateText('Booking not found'),
+              subtitle: context.read<AppLanguageProvider>().translateText('This booking may have been removed.'),
               actionLabel: 'Go back',
               onAction: () => context.pop(),
             );
@@ -152,13 +151,13 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppOutlinedButton(
-                      label: 'Cancel Booking',
+                      label: context.read<AppLanguageProvider>().translateText('Cancel Booking'),
                       icon: Icons.cancel_outlined,
                       onPressed: booking.isSubmitting ? null : _confirmCancel,
                     ),
                     const SizedBox(height: AppConstants.spaceSm),
                     AppButton(
-                      label: 'Go Home',
+                      label: context.read<AppLanguageProvider>().translateText('Go Home'),
                       icon: Icons.home_rounded,
                       onPressed: () => context.go('/home'),
                     ),
@@ -177,7 +176,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppButton(
-                      label: 'Write a Review',
+                      label: context.read<AppLanguageProvider>().translateText('Write a Review'),
                       icon: Icons.rate_review_outlined,
                       onPressed: () {
                         context.push('/write-review/${current.providerId}'
@@ -187,7 +186,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
                     ),
                     const SizedBox(height: AppConstants.spaceSm),
                     AppOutlinedButton(
-                      label: 'Go Home',
+                      label: context.read<AppLanguageProvider>().translateText('Go Home'),
                       icon: Icons.home_rounded,
                       onPressed: () => context.go('/home'),
                     ),
@@ -202,7 +201,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               color: AppTheme.surface,
               padding: const EdgeInsets.all(AppConstants.spaceMd),
               child: AppButton(
-                label: 'Go Home',
+                label: context.read<AppLanguageProvider>().translateText('Go Home'),
                 icon: Icons.home_rounded,
                 onPressed: () => context.go('/home'),
               ),

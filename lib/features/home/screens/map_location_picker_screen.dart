@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/location_utils.dart';
@@ -112,7 +112,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
             Navigator.pop(context, newLocation);
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Failed to save location. ${profile.error ?? ""}')),
+              SnackBar(content: LocalizedText('Failed to save location. ${profile.error ?? ""}')),
             );
           }
         }
@@ -121,7 +121,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
       if (mounted) {
         setState(() => _isSaving = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error saving location: $e')),
+          SnackBar(content: LocalizedText('Error saving location: $e')),
         );
       }
     }
@@ -137,12 +137,12 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Address: $address', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+            LocalizedText('Address: $address', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
             const SizedBox(height: AppConstants.spaceLg),
             TextField(
               controller: labelCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Label (e.g. Home, Work)',
+              decoration: InputDecoration(
+                labelText: context.read<AppLanguageProvider>().translateText('Label (e.g. Home, Work)'),
                 border: OutlineInputBorder(),
               ),
               autofocus: true,
@@ -173,7 +173,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
             IconButton(
               icon: const Icon(Icons.my_location),
               onPressed: _fetchCurrentLocation,
-              tooltip: 'Current Location',
+              tooltip: context.read<AppLanguageProvider>().translateText('Current Location'),
             ),
         ],
       ),
@@ -236,7 +236,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
               ),
               child: _isSaving 
                   ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : Text(context.read<AppLanguageProvider>().translate('confirm_location'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  : Text(context.read<AppLanguageProvider>().translate('confirm_location'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/localization/app_language_provider.dart';
@@ -157,8 +158,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                                 children: [
                                   const Icon(Icons.star_rounded, size: 16, color: AppTheme.warning),
                                   const SizedBox(width: 4),
-                                  Text(
-                                    '${profile?.rating ?? 4.9} (${profile?.reviewCount ?? 28} ${langProvider.translate("reviews")})',
+                                  LocalizedText('${profile?.rating ?? 4.9} (${profile?.reviewCount ?? 28} ${langProvider.translate("reviews")})',
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -203,8 +203,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '${langProvider.translate("pending_approvals")} (${pending.length})',
+                      LocalizedText('${langProvider.translate("pending_approvals")} (${pending.length})',
                         style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       if (pending.isNotEmpty)
@@ -269,8 +268,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
                                 children: [
                                   const Icon(Icons.calendar_today_outlined, size: 14, color: AppTheme.textSecondary),
                                   const SizedBox(width: 4),
-                                  Text(
-                                    '${booking.date} at ${booking.timeSlot}',
+                                  LocalizedText('${booking.date} at ${booking.timeSlot}',
                                     style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                                   ),
                                   if (booking.bookingType == 'home_service' && booking.latitude != null && booking.longitude != null) ...[
@@ -363,7 +361,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
           children: [
             Icon(Icons.verified_rounded, color: AppTheme.success, size: 20),
             SizedBox(width: AppConstants.spaceSm),
-            Text('Verified Provider Account', style: TextStyle(color: AppTheme.success, fontWeight: FontWeight.bold)),
+            LocalizedText('Verified Provider Account', style: TextStyle(color: AppTheme.success, fontWeight: FontWeight.bold)),
           ],
         ),
       );
@@ -380,8 +378,7 @@ class _ProviderDashboardScreenState extends State<ProviderDashboardScreen> {
           Icon(Icons.hourglass_top_rounded, color: AppTheme.warning, size: 22),
           SizedBox(width: AppConstants.spaceSm),
           Expanded(
-            child: Text(
-              'Account Verification Pending Admin Review',
+            child: LocalizedText('Account Verification Pending Admin Review',
               style: TextStyle(color: AppTheme.warning, fontWeight: FontWeight.w600),
             ),
           ),

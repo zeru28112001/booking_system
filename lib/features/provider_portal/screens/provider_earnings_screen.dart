@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/localization/app_language_provider.dart';
@@ -76,10 +77,10 @@ class ProviderEarningsScreen extends StatelessWidget {
             const SizedBox(height: AppConstants.spaceSm),
 
             if (revenueList.isEmpty)
-              const AppEmptyState(
+              AppEmptyState(
                 icon: Icons.history_rounded,
-                title: 'No earnings recorded yet',
-                subtitle: 'Completed and active booking earnings will show up here.',
+                title: context.read<AppLanguageProvider>().translateText('No earnings recorded yet'),
+                subtitle: context.read<AppLanguageProvider>().translateText('Completed and active booking earnings will show up here.'),
               )
             else
               ListView.separated(

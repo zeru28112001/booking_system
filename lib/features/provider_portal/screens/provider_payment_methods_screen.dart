@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -71,11 +73,11 @@ class _ProviderPaymentMethodsScreenState extends State<ProviderPaymentMethodsScr
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Payment Methods'),
+        title: const LocalizedText('Payment Methods'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'Add Payment Method',
+            tooltip: context.read<AppLanguageProvider>().translateText('Add Payment Method'),
             onPressed: () => _openFormSheet(context),
           ),
         ],
@@ -84,7 +86,7 @@ class _ProviderPaymentMethodsScreenState extends State<ProviderPaymentMethodsScr
         heroTag: null,
         onPressed: () => _openFormSheet(context),
         icon: const Icon(Icons.add),
-        label: const Text('Add Payment Method'),
+        label: const LocalizedText('Add Payment Method'),
       ),
       body: Consumer<ProviderPortalProvider>(
         builder: (context, provider, _) {
@@ -97,8 +99,8 @@ class _ProviderPaymentMethodsScreenState extends State<ProviderPaymentMethodsScr
           if (methods.isEmpty) {
             return AppEmptyState(
               icon: Icons.account_balance_wallet_outlined,
-              title: 'No Payment Methods Configured',
-              subtitle: 'Add payment options (Cash, Mobile Wallet, QR, Bank Transfer) for your customers.',
+              title: context.read<AppLanguageProvider>().translateText('No Payment Methods Configured'),
+              subtitle: context.read<AppLanguageProvider>().translateText('Add payment options (Cash, Mobile Wallet, QR, Bank Transfer) for your customers.'),
               actionLabel: 'Add Payment Method',
               onAction: () => _openFormSheet(context),
             );
@@ -172,8 +174,7 @@ class _ProviderPaymentMethodsScreenState extends State<ProviderPaymentMethodsScr
                           ),
                           if (method.accountName.isNotEmpty) ...[
                             const SizedBox(height: 2),
-                            Text(
-                              'Account: ${method.accountName} (${method.accountNumber})',
+                            LocalizedText('Account: ${method.accountName} (${method.accountNumber})',
                               style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -220,17 +221,17 @@ class _ProviderPaymentMethodsScreenState extends State<ProviderPaymentMethodsScr
                             final confirm = await showDialog<bool>(
                               context: context,
                               builder: (ctx) => AlertDialog(
-                                title: const Text('Delete Payment Method?'),
-                                content: Text('Are you sure you want to remove "${method.name}"?'),
+                                title: const LocalizedText('Delete Payment Method?'),
+                                content: LocalizedText('Are you sure you want to remove "${method.name}"?'),
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(ctx, false),
-                                    child: const Text('Cancel'),
+                                    child: const LocalizedText('Cancel'),
                                   ),
                                   TextButton(
                                     onPressed: () => Navigator.pop(ctx, true),
                                     style: TextButton.styleFrom(foregroundColor: AppTheme.error),
-                                    child: const Text('Delete'),
+                                    child: const LocalizedText('Delete'),
                                   ),
                                 ],
                               ),
@@ -361,8 +362,8 @@ class _PaymentMethodFormSheetState extends State<_PaymentMethodFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               DropdownButtonFormField<String>(
                 initialValue: _selectedPreset,
-                decoration: const InputDecoration(
-                  labelText: 'Payment Preset',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('Payment Preset'),
                   prefixIcon: Icon(Icons.category_outlined),
                 ),
                 items: _presets.entries
@@ -373,9 +374,9 @@ class _PaymentMethodFormSheetState extends State<_PaymentMethodFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Display Name *',
-                  hintText: 'e.g. KBZPay Quick Pay',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('Display Name *'),
+                  hintText: context.read<AppLanguageProvider>().translateText('e.g. KBZPay Quick Pay'),
                   prefixIcon: Icon(Icons.label_outlined),
                 ),
                 validator: (val) => val == null || val.trim().isEmpty ? 'Name is required' : null,
@@ -383,27 +384,27 @@ class _PaymentMethodFormSheetState extends State<_PaymentMethodFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               TextFormField(
                 controller: _accountNameController,
-                decoration: const InputDecoration(
-                  labelText: 'Account / Payee Name (Optional)',
-                  hintText: 'e.g. Daw Su Su',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('Account / Payee Name (Optional)'),
+                  hintText: context.read<AppLanguageProvider>().translateText('e.g. Daw Su Su'),
                   prefixIcon: Icon(Icons.person_outline),
                 ),
               ),
               const SizedBox(height: AppConstants.spaceMd),
               TextFormField(
                 controller: _accountNumberController,
-                decoration: const InputDecoration(
-                  labelText: 'Account / Phone Number (Optional)',
-                  hintText: 'e.g. 09 1234 5678 or 123-456-789',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('Account / Phone Number (Optional)'),
+                  hintText: context.read<AppLanguageProvider>().translateText('e.g. 09 1234 5678 or 123-456-789'),
                   prefixIcon: Icon(Icons.numbers_outlined),
                 ),
               ),
               const SizedBox(height: AppConstants.spaceMd),
               TextFormField(
                 controller: _qrCodeUrlController,
-                decoration: const InputDecoration(
-                  labelText: 'QR Code Image URL (Optional)',
-                  hintText: 'https://example.com/qr.png',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('QR Code Image URL (Optional)'),
+                  hintText: context.read<AppLanguageProvider>().translateText('https://example.com/qr.png'),
                   prefixIcon: Icon(Icons.qr_code_outlined),
                 ),
               ),
@@ -411,17 +412,17 @@ class _PaymentMethodFormSheetState extends State<_PaymentMethodFormSheet> {
               TextFormField(
                 controller: _instructionsController,
                 maxLines: 2,
-                decoration: const InputDecoration(
-                  labelText: 'Instructions for Customer (Optional)',
-                  hintText: 'e.g. Send transfer screenshot via chat after payment',
+                decoration: InputDecoration(
+                  labelText: context.read<AppLanguageProvider>().translateText('Instructions for Customer (Optional)'),
+                  hintText: context.read<AppLanguageProvider>().translateText('e.g. Send transfer screenshot via chat after payment'),
                   prefixIcon: Icon(Icons.note_outlined),
                 ),
               ),
               const SizedBox(height: AppConstants.spaceMd),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Active Payment Method'),
-                subtitle: const Text('Show this payment option to customers'),
+                title: const LocalizedText('Active Payment Method'),
+                subtitle: const LocalizedText('Show this payment option to customers'),
                 value: _isActive,
                 onChanged: (val) => setState(() => _isActive = val),
               ),

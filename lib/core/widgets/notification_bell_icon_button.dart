@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../theme/app_theme.dart';
@@ -37,7 +38,7 @@ class _NotificationBellIconButtonState extends State<NotificationBellIconButton>
                 unread > 0 ? Icons.notifications_active_rounded : Icons.notifications_outlined,
                 color: widget.iconColor ?? Theme.of(context).iconTheme.color,
               ),
-              tooltip: 'Notifications',
+              tooltip: context.read<AppLanguageProvider>().translateText('Notifications'),
               onPressed: () {
                 context.push('/notifications');
               },

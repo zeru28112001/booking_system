@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
@@ -380,7 +381,7 @@ final GoRouter _router = GoRouter(
                 if (ctx.mounted) {
                   if (submitted == true) {
                     ScaffoldMessenger.of(ctx).showSnackBar(
-                      const SnackBar(content: Text('Review submitted! Thank you.')),
+                      const SnackBar(content: LocalizedText('Review submitted! Thank you.')),
                     );
                   }
                   _router.pop();

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:provider/provider.dart';
 import '../constants/app_constants.dart';
 import '../theme/app_theme.dart';
 import 'app_button.dart';
@@ -47,7 +49,7 @@ class AppErrorState extends StatelessWidget {
               SizedBox(
                 width: 200,
                 child: AppButton(
-                  label: 'Try Again',
+                  label: context.read<AppLanguageProvider>().translateText('Try Again'),
                   onPressed: onRetry,
                   icon: Icons.refresh_rounded,
                 ),

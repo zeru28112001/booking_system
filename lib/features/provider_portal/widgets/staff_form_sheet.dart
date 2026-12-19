@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -132,27 +134,25 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _nameController,
-                label: 'Full Name',
+                label: context.read<AppLanguageProvider>().translateText('Full Name'),
                 prefixIcon: Icons.person_outline_rounded,
                 validator: (val) => val == null || val.trim().isEmpty ? 'Name required' : null,
               ),
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _phoneController,
-                label: 'Phone Number',
+                label: context.read<AppLanguageProvider>().translateText('Phone Number'),
                 prefixIcon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 validator: (val) => val == null || val.trim().isEmpty ? 'Phone required' : null,
               ),
               const SizedBox(height: AppConstants.spaceLg),
 
-              Text(
-                'Assign Services & Custom Pricing',
+              LocalizedText('Assign Services & Custom Pricing',
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Text(
-                'Select services this staff can perform & set custom staff pricing (optional):',
+              LocalizedText('Select services this staff can perform & set custom staff pricing (optional):',
                 style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
               ),
               const SizedBox(height: AppConstants.spaceSm),
@@ -168,7 +168,7 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                         borderRadius: BorderRadius.circular(AppConstants.radiusMd),
                         border: Border.all(color: AppTheme.divider),
                       ),
-                      child: const Text('No services added yet. You can add custom specialties below.'),
+                      child: const LocalizedText('No services added yet. You can add custom specialties below.'),
                     );
                   }
 
@@ -206,8 +206,7 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                                     fontWeight: isChecked ? FontWeight.bold : FontWeight.w500,
                                   ),
                                 ),
-                                subtitle: Text(
-                                  '${s.group} · ${s.durationMinutes} mins · Base: ${s.price} MMK',
+                                subtitle: LocalizedText('${s.group} · ${s.durationMinutes} mins · Base: ${s.price} MMK',
                                   style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                                 ),
                                 onChanged: (val) {
@@ -232,8 +231,7 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                                       const Icon(Icons.sell_outlined, size: 16, color: AppTheme.primary),
                                       const SizedBox(width: 8),
                                       Expanded(
-                                        child: Text(
-                                          'Staff Service Price:',
+                                        child: LocalizedText('Staff Service Price:',
                                           style: theme.textTheme.bodySmall?.copyWith(
                                             fontWeight: FontWeight.w600,
                                             color: AppTheme.primary,
@@ -298,13 +296,11 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
               ],
 
               const SizedBox(height: AppConstants.spaceLg),
-              Text(
-                'Weekly Off Days',
+              LocalizedText('Weekly Off Days',
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Text(
-                'Select days this staff member does not work:',
+              LocalizedText('Select days this staff member does not work:',
                 style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
               ),
               const SizedBox(height: AppConstants.spaceSm),
@@ -332,13 +328,11 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
               ),
 
               const SizedBox(height: AppConstants.spaceLg),
-              Text(
-                'Daily Working Hours (Shift)',
+              LocalizedText('Daily Working Hours (Shift)',
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Text(
-                'Set specific working hours for this staff member.',
+              LocalizedText('Set specific working hours for this staff member.',
                 style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
               ),
               const SizedBox(height: AppConstants.spaceSm),
@@ -355,8 +349,8 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                   children: [
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Inherit Shop Hours', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-                      subtitle: const Text('Staff works exactly when the shop is open', style: TextStyle(fontSize: 12)),
+                      title: const LocalizedText('Inherit Shop Hours', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                      subtitle: const LocalizedText('Staff works exactly when the shop is open', style: TextStyle(fontSize: 12)),
                       value: _useShopHours,
                       activeColor: AppTheme.primary,
                       onChanged: (val) {
@@ -387,8 +381,8 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                                 if (time != null) setState(() => _shiftStartTime = time);
                               },
                               child: InputDecorator(
-                                decoration: const InputDecoration(
-                                  labelText: 'Start Time',
+                                decoration: InputDecoration(
+                                  labelText: context.read<AppLanguageProvider>().translateText('Start Time'),
                                   prefixIcon: Icon(Icons.access_time),
                                   border: OutlineInputBorder(),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -408,8 +402,8 @@ class _StaffFormSheetState extends State<StaffFormSheet> {
                                 if (time != null) setState(() => _shiftEndTime = time);
                               },
                               child: InputDecorator(
-                                decoration: const InputDecoration(
-                                  labelText: 'End Time',
+                                decoration: InputDecoration(
+                                  labelText: context.read<AppLanguageProvider>().translateText('End Time'),
                                   prefixIcon: Icon(Icons.access_time),
                                   border: OutlineInputBorder(),
                                   contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),

@@ -1,9 +1,9 @@
 import '../../provider_portal/domain/entities/payment_method_config.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
@@ -264,13 +264,13 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                 padding: const EdgeInsets.all(AppConstants.spaceMd),
                 child: _step == 0
                     ? AppButton(
-                        label: 'Continue',
+                        label: context.read<AppLanguageProvider>().translateText('Continue'),
                         icon: Icons.arrow_forward_rounded,
                         onPressed:
                             _selectedTime == null ? null : _continueToPayment,
                       )
                     : AppButton(
-                        label: 'Confirm Booking',
+                        label: context.read<AppLanguageProvider>().translateText('Confirm Booking'),
                         icon: Icons.check_rounded,
                         isLoading: booking.isSubmitting,
                         onPressed: booking.isSubmitting ? null : _confirm,
@@ -291,7 +291,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           if (_step == 1)
             IconButton(
               icon: const Icon(Icons.arrow_back_rounded),
-              tooltip: 'Back',
+              tooltip: context.read<AppLanguageProvider>().translateText('Back'),
               onPressed: () => setState(() => _step = 0),
             ),
           Expanded(
@@ -304,8 +304,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                     _step == 0 ? 'Booking details' : 'Payment',
                     style: theme.textTheme.titleLarge,
                   ),
-                  Text(
-                    'Step ${_step + 1} of 2',
+                  LocalizedText('Step ${_step + 1} of 2',
                     style: theme.textTheme.bodySmall,
                   ),
                 ],
@@ -314,7 +313,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           ),
           IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: 'Close',
+            tooltip: context.read<AppLanguageProvider>().translateText('Close'),
             onPressed: () => Navigator.pop(context),
           ),
         ],
@@ -350,8 +349,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                     const Icon(Icons.person_outline_rounded,
                         size: 14, color: AppTheme.primary),
                     const SizedBox(width: AppConstants.spaceXs),
-                    Text(
-                      'Staff: ${widget.staffName}',
+                    LocalizedText('Staff: ${widget.staffName}',
                       style: theme.textTheme.bodySmall?.copyWith(
                             color: AppTheme.primary,
                             fontWeight: FontWeight.w600,
@@ -361,8 +359,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                 ),
               ],
               const SizedBox(height: AppConstants.spaceXs),
-              Text(
-                '${AppFormatters.durationLabel(widget.durationMinutes)} · '
+              LocalizedText('${AppFormatters.durationLabel(widget.durationMinutes)} · '
                 '${AppFormatters.currency(widget.price)}',
                 style: theme.textTheme.bodySmall,
               ),
@@ -388,8 +385,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
         else if (booking.timeSlots.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppConstants.spaceMd),
-            child: Text(
-              'No slots left on this date. Try another day.',
+            child: LocalizedText('No slots left on this date. Try another day.',
               style: theme.textTheme.bodySmall,
             ),
           )
@@ -419,8 +415,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                           color: _selectedServiceLocationType == 'in_shop' ? Colors.white : AppTheme.textSecondary,
                         ),
                         label: Center(
-                          child: Text(
-                            'At Shop',
+                          child: LocalizedText('At Shop',
                             style: TextStyle(
                               color: _selectedServiceLocationType == 'in_shop' ? Colors.white : AppTheme.onSurface,
                               fontWeight: _selectedServiceLocationType == 'in_shop' ? FontWeight.bold : FontWeight.normal,
@@ -447,8 +442,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                           color: _selectedServiceLocationType == 'home_service' ? Colors.white : AppTheme.textSecondary,
                         ),
                         label: Center(
-                          child: Text(
-                            'Home Service',
+                          child: LocalizedText('Home Service',
                             style: TextStyle(
                               color: _selectedServiceLocationType == 'home_service' ? Colors.white : AppTheme.onSurface,
                               fontWeight: _selectedServiceLocationType == 'home_service' ? FontWeight.bold : FontWeight.normal,
@@ -486,7 +480,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                       key: Key('addr_dropdown_${activeLocationValue}_${savedLocations.length}'),
                       value: activeLocationValue,
                       decoration: InputDecoration(
-                        labelText: 'Service address',
+                        labelText: context.read<AppLanguageProvider>().translateText('Service address'),
                         prefixIcon: const Icon(Icons.location_on_outlined, color: AppTheme.textSecondary),
                         filled: true,
                         fillColor: AppTheme.surfaceVariant,
@@ -503,11 +497,11 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                       items: [
                         ...savedLocations.map((loc) => DropdownMenuItem(
                           value: loc.id,
-                          child: Text('${loc.label} - ${loc.address}', maxLines: 1, overflow: TextOverflow.ellipsis),
+                          child: LocalizedText('${loc.label} - ${loc.address}', maxLines: 1, overflow: TextOverflow.ellipsis),
                         )),
                         const DropdownMenuItem(
                           value: 'ADD_NEW',
-                          child: Text('+ Add New Location...', style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold)),
+                          child: LocalizedText('+ Add New Location...', style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold)),
                         ),
                       ],
                       onChanged: (value) async {
@@ -564,16 +558,14 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Service Location',
+                            LocalizedText('Service Location',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.primary,
                               ),
                             ),
                             const SizedBox(height: 2),
-                            Text(
-                              'At Salon — ${widget.providerAddress.isNotEmpty ? widget.providerAddress : widget.providerName}',
+                            LocalizedText('At Salon — ${widget.providerAddress.isNotEmpty ? widget.providerAddress : widget.providerName}',
                               style: theme.textTheme.bodyMedium,
                             ),
                           ],
@@ -586,8 +578,8 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
               ],
               AppTextField(
                 controller: _phoneController,
-                label: 'Contact Phone Number',
-                hint: 'e.g. 09123456789',
+                label: context.read<AppLanguageProvider>().translateText('Contact Phone Number'),
+                hint: context.read<AppLanguageProvider>().translateText('e.g. 09123456789'),
                 prefixIcon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 validator: (val) {
@@ -600,8 +592,8 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _notesController,
-                label: 'Notes (optional)',
-                hint: 'Anything the provider should know?',
+                label: context.read<AppLanguageProvider>().translateText('Notes (optional)'),
+                hint: context.read<AppLanguageProvider>().translateText('Anything the provider should know?'),
                 prefixIcon: Icons.notes_rounded,
                 maxLines: 2,
                 textInputAction: TextInputAction.done,
@@ -629,7 +621,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Payment method', style: theme.textTheme.titleMedium),
+        LocalizedText('Payment method', style: theme.textTheme.titleMedium),
         const SizedBox(height: AppConstants.spaceSm),
         PaymentMethodPicker(
           selected: _paymentMethod,
@@ -649,22 +641,22 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           ),
           child: Column(
             children: [
-              _SummaryRow(label: 'Provider', value: widget.providerName),
-              _SummaryRow(label: 'Service', value: widget.serviceName),
+              _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Provider'), value: widget.providerName),
+              _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Service'), value: widget.serviceName),
               if (widget.staffName != null && widget.staffName!.isNotEmpty)
-                _SummaryRow(label: 'Staff', value: widget.staffName!),
+                _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Staff'), value: widget.staffName!),
               _SummaryRow(
-                label: 'Date',
+                label: context.read<AppLanguageProvider>().translateText('Date'),
                 value: AppFormatters.dateLabel(_selectedDate),
               ),
               _SummaryRow(
-                label: 'Time',
+                label: context.read<AppLanguageProvider>().translateText('Time'),
                 value: _selectedTime == null
                     ? '—'
                     : AppFormatters.timeLabel(_selectedTime!),
               ),
               _SummaryRow(
-                label: 'Payment',
+                label: context.read<AppLanguageProvider>().translateText('Payment'),
                 value: activeConfig?.name ?? _paymentMethod.label,
               ),
               const Divider(height: AppConstants.spaceLg),
@@ -703,8 +695,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                           const Icon(Icons.info_outline_rounded,
                               size: 18, color: AppTheme.primary),
                           const SizedBox(width: AppConstants.spaceXs),
-                          Text(
-                            'Payment Info',
+                          LocalizedText('Payment Info',
                             style: theme.textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w600,
                               color: AppTheme.primary,
@@ -714,8 +705,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                       ),
                       const SizedBox(height: AppConstants.spaceSm),
                       if (activeConfig.accountName.isNotEmpty) ...[
-                        Text(
-                          'Account Name: ${activeConfig.accountName}',
+                        LocalizedText('Account Name: ${activeConfig.accountName}',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
@@ -726,8 +716,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                         Row(
                           children: [
                             Expanded(
-                              child: Text(
-                                'Account / Phone: ${activeConfig.accountNumber}',
+                              child: LocalizedText('Account / Phone: ${activeConfig.accountNumber}',
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: AppTheme.primary,
@@ -736,7 +725,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                             ),
                             IconButton(
                               icon: const Icon(Icons.copy_rounded, size: 16),
-                              tooltip: 'Copy account number',
+                              tooltip: context.read<AppLanguageProvider>().translateText('Copy account number'),
                               visualDensity: VisualDensity.compact,
                               onPressed: () {
                                 Clipboard.setData(
@@ -745,8 +734,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                                 );
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text(
-                                        'Account number copied to clipboard'),
+                                    content: LocalizedText('Account number copied to clipboard'),
                                     duration: Duration(seconds: 2),
                                   ),
                                 );
@@ -757,8 +745,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
                         const SizedBox(height: 4),
                       ],
                       if (activeConfig.instructions.isNotEmpty) ...[
-                        Text(
-                          'Instructions: ${activeConfig.instructions}',
+                        LocalizedText('Instructions: ${activeConfig.instructions}',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: AppTheme.textSecondary,
                           ),

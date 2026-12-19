@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
-import '../../../core/localization/app_language_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_header.dart';
 
@@ -84,8 +84,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // Header (no logo on sub-screens)
-                        const AuthHeader(
-                          title: 'Create account',
+                        AuthHeader(
+                          title: context.read<AppLanguageProvider>().translateText('Create account'),
                           subtitle: "Join Zeru' Booking and find services near you",
                           showLogo: false,
                         ),

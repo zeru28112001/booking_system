@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/localization/app_language_provider.dart';
@@ -97,7 +99,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
             child: AppEmptyState(
               icon: Icons.event_busy_rounded,
               title: langProvider.translate('no_bookings_found'),
-              subtitle: 'There are no bookings matching this status.',
+              subtitle: context.read<AppLanguageProvider>().translateText('There are no bookings matching this status.'),
             ),
           ),
         ),
@@ -148,7 +150,7 @@ class _ProviderBookingsScreenState extends State<ProviderBookingsScreen>
                 children: [
                   const Icon(Icons.calendar_today_outlined, size: 14, color: AppTheme.textSecondary),
                   const SizedBox(width: 4),
-                  Text('${booking.date} at ${booking.timeSlot}', style: theme.textTheme.bodySmall),
+                  LocalizedText('${booking.date} at ${booking.timeSlot}', style: theme.textTheme.bodySmall),
                   const SizedBox(width: 12),
                   const Icon(Icons.payments_outlined, size: 14, color: AppTheme.textSecondary),
                   const SizedBox(width: 4),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'admin_dashboard_screen.dart';
 import 'admin_providers_screen.dart';
@@ -51,36 +53,36 @@ class _AdminShellScreenState extends State<AdminShellScreen> {
               _currentIndex = index;
             });
           },
-          destinations: const [
+          destinations: [
             NavigationDestination(
               icon: Icon(Icons.dashboard_outlined),
               selectedIcon: Icon(Icons.dashboard_rounded),
-              label: 'Dashboard',
+              label: context.read<AppLanguageProvider>().translateText('Dashboard'),
             ),
             NavigationDestination(
               icon: Icon(Icons.verified_user_outlined),
               selectedIcon: Icon(Icons.verified_user_rounded),
-              label: 'Providers',
+              label: context.read<AppLanguageProvider>().translateText('Providers'),
             ),
             NavigationDestination(
               icon: Icon(Icons.calendar_month_outlined),
               selectedIcon: Icon(Icons.calendar_month_rounded),
-              label: 'Bookings',
+              label: context.read<AppLanguageProvider>().translateText('Bookings'),
             ),
             NavigationDestination(
               icon: Icon(Icons.category_outlined),
               selectedIcon: Icon(Icons.category_rounded),
-              label: 'Categories',
+              label: context.read<AppLanguageProvider>().translateText('Categories'),
             ),
             NavigationDestination(
               icon: Icon(Icons.view_carousel_outlined),
               selectedIcon: Icon(Icons.view_carousel_rounded),
-              label: 'Promo',
+              label: context.read<AppLanguageProvider>().translateText('Promo'),
             ),
             NavigationDestination(
               icon: Icon(Icons.settings_outlined),
               selectedIcon: Icon(Icons.settings_rounded),
-              label: 'Settings',
+              label: context.read<AppLanguageProvider>().translateText('Settings'),
             ),
           ],
         ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -69,7 +71,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Admin Booking Inspector', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  LocalizedText('Admin Booking Inspector', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                   IconButton(
                     icon: const Icon(Icons.close_rounded),
                     onPressed: () => Navigator.pop(ctx),
@@ -101,7 +103,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
 
               if (booking.notes.trim().isNotEmpty) ...[
                 const SizedBox(height: AppConstants.spaceSm),
-                Text('Customer Notes:', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+                LocalizedText('Customer Notes:', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
                 Container(
                   width: double.infinity,
@@ -165,12 +167,12 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
       child: Scaffold(
         appBar: AppBar(
           centerTitle: false,
-          title: const Text('Global Booking Explorer'),
+          title: const LocalizedText('Global Booking Explorer'),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh_rounded),
               onPressed: () => admin.fetchAllBookings(),
-              tooltip: 'Refresh Bookings',
+              tooltip: context.read<AppLanguageProvider>().translateText('Refresh Bookings'),
             ),
           ],
           bottom: TabBar(
@@ -186,7 +188,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
                 controller: _searchController,
                 onChanged: (val) => setState(() => _searchQuery = val.trim()),
                 decoration: InputDecoration(
-                  hintText: 'Search booking ID, customer or provider...',
+                  hintText: context.read<AppLanguageProvider>().translateText('Search booking ID, customer or provider...'),
                   prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
@@ -243,7 +245,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
             height: 350,
             child: AppEmptyState(
               icon: Icons.calendar_today_outlined,
-              title: 'No $statusLabel Bookings',
+              title: context.read<AppLanguageProvider>().translateText('No $statusLabel Bookings'),
               subtitle: targetStatus == 'all'
                   ? 'No system appointments found.'
                   : 'There are currently 0 appointments with status "$targetStatus".',
@@ -282,8 +284,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
-                          child: Text(
-                            '${b.providerName} · ${b.serviceName}',
+                          child: LocalizedText('${b.providerName} · ${b.serviceName}',
                             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -301,7 +302,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
                         const SizedBox(width: 12),
                         const Icon(Icons.calendar_today_outlined, size: 14, color: AppTheme.textSecondary),
                         const SizedBox(width: 4),
-                        Text('${b.date} at ${b.timeSlot}', style: theme.textTheme.bodySmall),
+                        LocalizedText('${b.date} at ${b.timeSlot}', style: theme.textTheme.bodySmall),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -312,8 +313,7 @@ class _AdminBookingsScreenState extends State<AdminBookingsScreen> {
                           style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold, color: AppTheme.primary),
                         ),
                         const SizedBox(width: 12),
-                        Text(
-                          'Mode: ${b.bookingType == "home_service" ? "Home Service" : "At Shop"}',
+                        LocalizedText('Mode: ${b.bookingType == "home_service" ? "Home Service" : "At Shop"}',
                           style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                         ),
                       ],

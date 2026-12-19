@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -62,7 +64,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
     if (!mounted) return;
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Provider onboarding complete! Account pending verification.')),
+        const SnackBar(content: LocalizedText('Provider onboarding complete! Account pending verification.')),
       );
       context.go('/provider-dashboard');
     }
@@ -74,7 +76,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Provider Setup'),
+        title: const LocalizedText('Provider Setup'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppConstants.spaceLg),
@@ -83,26 +85,24 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Register Your Business',
+              LocalizedText('Register Your Business',
                 style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-              Text(
-                'Set up your shop details to list your services and accept customer bookings.',
+              LocalizedText('Set up your shop details to list your services and accept customer bookings.',
                 style: theme.textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary),
               ),
               const SizedBox(height: AppConstants.spaceLg),
 
               AppTextField(
                 controller: _shopNameCtrl,
-                label: 'Shop / Business Name',
+                label: context.read<AppLanguageProvider>().translateText('Shop / Business Name'),
                 prefixIcon: Icons.storefront_rounded,
                 validator: (v) => v == null || v.trim().isEmpty ? 'Shop name required' : null,
               ),
               const SizedBox(height: AppConstants.spaceMd),
 
-              Text('Business Category', style: theme.textTheme.titleSmall),
+              LocalizedText('Business Category', style: theme.textTheme.titleSmall),
               const SizedBox(height: AppConstants.spaceSm),
               DropdownButtonFormField<String>(
                 initialValue: _selectedCategory,
@@ -120,7 +120,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
 
               AppTextField(
                 controller: _phoneCtrl,
-                label: 'Business Phone Number',
+                label: context.read<AppLanguageProvider>().translateText('Business Phone Number'),
                 prefixIcon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 validator: (v) => v == null || v.trim().isEmpty ? 'Phone number required' : null,
@@ -129,7 +129,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
 
               AppTextField(
                 controller: _addressCtrl,
-                label: 'Business / Service Address',
+                label: context.read<AppLanguageProvider>().translateText('Business / Service Address'),
                 prefixIcon: Icons.location_on_outlined,
                 maxLines: 2,
                 validator: (v) => v == null || v.trim().isEmpty ? 'Address required' : null,
@@ -138,7 +138,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
 
               AppTextField(
                 controller: _descCtrl,
-                label: 'Business Description',
+                label: context.read<AppLanguageProvider>().translateText('Business Description'),
                 prefixIcon: Icons.description_outlined,
                 maxLines: 3,
               ),
@@ -146,7 +146,7 @@ class _ProviderOnboardingScreenState extends State<ProviderOnboardingScreen> {
 
               Consumer<ProviderPortalProvider>(
                 builder: (context, provider, _) => AppButton(
-                  label: 'Complete Setup',
+                  label: context.read<AppLanguageProvider>().translateText('Complete Setup'),
                   icon: Icons.check_circle_outline_rounded,
                   isLoading: provider.isSaving,
                   onPressed: provider.isSaving ? null : _submit,

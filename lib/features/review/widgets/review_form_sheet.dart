@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
@@ -118,8 +117,8 @@ class _ReviewFormSheetState extends State<ReviewFormSheet> {
                 const SizedBox(height: AppConstants.spaceLg),
                 AppTextField(
                   controller: _commentController,
-                  label: 'Your Review',
-                  hint: 'Tell others about your appointment...',
+                  label: context.read<AppLanguageProvider>().translateText('Your Review'),
+                  hint: context.read<AppLanguageProvider>().translateText('Tell others about your appointment...'),
                   prefixIcon: Icons.rate_review_outlined,
                   maxLines: 4,
                   maxLength: 300,
@@ -133,7 +132,7 @@ class _ReviewFormSheetState extends State<ReviewFormSheet> {
                 ],
                 const SizedBox(height: AppConstants.spaceLg),
                 AppButton(
-                  label: 'Submit Review',
+                  label: context.read<AppLanguageProvider>().translateText('Submit Review'),
                   icon: Icons.send_rounded,
                   isLoading: provider.isSubmitting,
                   onPressed: provider.isSubmitting ? null : _submit,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -34,7 +36,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Record Cash Payment'),
+          title: const LocalizedText('Record Cash Payment'),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -43,19 +45,19 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                 TextField(
                   controller: amountController,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(
-                    labelText: 'Amount (\$)',
+                  decoration: InputDecoration(
+                    labelText: context.read<AppLanguageProvider>().translateText('Amount (\$)'),
                     prefixIcon: Icon(Icons.attach_money_rounded),
                   ),
                 ),
                 const SizedBox(height: AppConstants.spaceMd),
                 DropdownButtonFormField<String>(
                   initialValue: selectedMethod,
-                  decoration: const InputDecoration(labelText: 'Payment Method'),
+                  decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Payment Method')),
                   items: const [
-                    DropdownMenuItem(value: 'cash', child: Text('Cash')),
-                    DropdownMenuItem(value: 'myanmyanpay', child: Text('MyanMyanPay')),
-                    DropdownMenuItem(value: 'stripe', child: Text('Stripe')),
+                    DropdownMenuItem(value: 'cash', child: LocalizedText('Cash')),
+                    DropdownMenuItem(value: 'myanmyanpay', child: LocalizedText('MyanMyanPay')),
+                    DropdownMenuItem(value: 'stripe', child: LocalizedText('Stripe')),
                   ],
                   onChanged: (val) {
                     if (val != null) setDialogState(() => selectedMethod = val);
@@ -64,10 +66,10 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                 const SizedBox(height: AppConstants.spaceMd),
                 DropdownButtonFormField<String>(
                   initialValue: selectedStatus,
-                  decoration: const InputDecoration(labelText: 'Status'),
+                  decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Status')),
                   items: const [
-                    DropdownMenuItem(value: 'completed', child: Text('Completed')),
-                    DropdownMenuItem(value: 'pending', child: Text('Pending')),
+                    DropdownMenuItem(value: 'completed', child: LocalizedText('Completed')),
+                    DropdownMenuItem(value: 'pending', child: LocalizedText('Pending')),
                   ],
                   onChanged: (val) {
                     if (val != null) setDialogState(() => selectedStatus = val);
@@ -79,14 +81,14 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogCtx),
-              child: const Text('Cancel'),
+              child: const LocalizedText('Cancel'),
             ),
             ElevatedButton(
               onPressed: () async {
                 final amount = double.tryParse(amountController.text.trim());
                 if (amount == null || amount <= 0) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Please enter a valid payment amount.')),
+                    const SnackBar(content: LocalizedText('Please enter a valid payment amount.')),
                   );
                   return;
                 }
@@ -98,11 +100,11 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                     );
                 if (context.mounted && success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Payment recorded successfully!')),
+                    const SnackBar(content: LocalizedText('Payment recorded successfully!')),
                   );
                 }
               },
-              child: const Text('Record Payment'),
+              child: const LocalizedText('Record Payment'),
             ),
           ],
         ),
@@ -117,25 +119,24 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
       context: context,
       builder: (dialogCtx) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Update Payment Status'),
+          title: const LocalizedText('Update Payment Status'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Customer: ${payment.customerName}',
+              LocalizedText('Customer: ${payment.customerName}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              Text('Amount: ${AppFormatters.currency(payment.amount.toInt())}'),
+              LocalizedText('Amount: ${AppFormatters.currency(payment.amount.toInt())}'),
               const SizedBox(height: AppConstants.spaceMd),
               DropdownButtonFormField<String>(
                 initialValue: newStatus,
-                decoration: const InputDecoration(labelText: 'Payment Status'),
+                decoration: InputDecoration(labelText: context.read<AppLanguageProvider>().translateText('Payment Status')),
                 items: const [
-                  DropdownMenuItem(value: 'completed', child: Text('Completed')),
-                  DropdownMenuItem(value: 'pending', child: Text('Pending')),
-                  DropdownMenuItem(value: 'refunded', child: Text('Refunded')),
-                  DropdownMenuItem(value: 'failed', child: Text('Failed')),
+                  DropdownMenuItem(value: 'completed', child: LocalizedText('Completed')),
+                  DropdownMenuItem(value: 'pending', child: LocalizedText('Pending')),
+                  DropdownMenuItem(value: 'refunded', child: LocalizedText('Refunded')),
+                  DropdownMenuItem(value: 'failed', child: LocalizedText('Failed')),
                 ],
                 onChanged: (val) {
                   if (val != null) setDialogState(() => newStatus = val);
@@ -146,7 +147,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogCtx),
-              child: const Text('Cancel'),
+              child: const LocalizedText('Cancel'),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -157,11 +158,11 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                     );
                 if (context.mounted && success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Payment status updated successfully!')),
+                    const SnackBar(content: LocalizedText('Payment status updated successfully!')),
                   );
                 }
               },
-              child: const Text('Update Status'),
+              child: const LocalizedText('Update Status'),
             ),
           ],
         ),
@@ -183,11 +184,11 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Payments & Earnings'),
+        title: const LocalizedText('Payments & Earnings'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add_circle_outline_rounded),
-            tooltip: 'Record Cash Payment',
+            tooltip: context.read<AppLanguageProvider>().translateText('Record Cash Payment'),
             onPressed: () => _showRecordPaymentDialog(context),
           ),
         ],
@@ -210,8 +211,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Total Earnings',
+                  const LocalizedText('Total Earnings',
                     style: TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                   const SizedBox(height: 4),
@@ -239,15 +239,14 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    'Payment Transactions',
+                  child: LocalizedText('Payment Transactions',
                     style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                 ),
                 ElevatedButton.icon(
                   onPressed: () => _showRecordPaymentDialog(context),
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Record Cash'),
+                  label: const LocalizedText('Record Cash'),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   ),
@@ -285,7 +284,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
             if (filteredPayments.isEmpty)
               AppEmptyState(
                 icon: Icons.receipt_long_outlined,
-                title: 'No payment transactions found',
+                title: context.read<AppLanguageProvider>().translateText('No payment transactions found'),
                 subtitle: _selectedFilter == 'all'
                     ? 'Payment history and offline cash logs will appear here.'
                     : 'No payments with status "$_selectedFilter".',
@@ -328,8 +327,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                                 ],
                               ),
                               const SizedBox(height: 4),
-                              Text(
-                                '${p.paymentMethod.toUpperCase()} · ${AppFormatters.dateLabel(AppFormatters.isoDay(p.createdAt))}',
+                              LocalizedText('${p.paymentMethod.toUpperCase()} · ${AppFormatters.dateLabel(AppFormatters.isoDay(p.createdAt))}',
                                 style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                               ),
                             ],
@@ -338,8 +336,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              '+${AppFormatters.currency(p.amount.toInt())}',
+                            LocalizedText('+${AppFormatters.currency(p.amount.toInt())}',
                               style: theme.textTheme.titleSmall?.copyWith(
                                 color: p.status == 'completed' ? AppTheme.success : AppTheme.onSurface,
                                 fontWeight: FontWeight.bold,
@@ -354,8 +351,7 @@ class _ProviderPaymentsScreenState extends State<ProviderPaymentsScreen> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: const [
-                                    Text(
-                                      'Update',
+                                    LocalizedText('Update',
                                       style: TextStyle(
                                         color: AppTheme.primary,
                                         fontSize: 12,

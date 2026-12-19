@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 
@@ -58,7 +59,7 @@ class LocationUtils {
     if (!serviceEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('GPS / Location services are disabled. Please enable Location on your device.'),
+          content: LocalizedText('GPS / Location services are disabled. Please enable Location on your device.'),
           duration: Duration(seconds: 4),
         ),
       );
@@ -72,7 +73,7 @@ class LocationUtils {
       if (permission == LocationPermission.denied) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Location permission is needed to detect your address.'),
+            content: LocalizedText('Location permission is needed to detect your address.'),
           ),
         );
         return false;
@@ -83,22 +84,21 @@ class LocationUtils {
       showDialog(
         context: context,
         builder: (dialogCtx) => AlertDialog(
-          title: const Text('Location Permission Required'),
-          content: const Text(
-            'Location permission is permanently denied in system settings. '
+          title: const LocalizedText('Location Permission Required'),
+          content: const LocalizedText('Location permission is permanently denied in system settings. '
             'Please grant location access in App Settings to pick your service location.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogCtx),
-              child: const Text('Cancel'),
+              child: const LocalizedText('Cancel'),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(dialogCtx);
                 Geolocator.openAppSettings();
               },
-              child: const Text('Open Settings'),
+              child: const LocalizedText('Open Settings'),
             ),
           ],
         ),

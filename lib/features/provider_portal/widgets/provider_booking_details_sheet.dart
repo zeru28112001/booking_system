@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
@@ -56,7 +57,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Booking Details', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                  LocalizedText('Booking Details', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                   IconButton(
                     icon: const Icon(Icons.close_rounded),
                     onPressed: () => Navigator.pop(context),
@@ -70,8 +71,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Customer Location Map',
+                    LocalizedText('Customer Location Map',
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: AppTheme.textSecondary,
                         fontWeight: FontWeight.bold,
@@ -87,7 +87,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                         );
                       },
                       icon: const Icon(Icons.fullscreen_rounded, size: 18),
-                      label: const Text('Fullscreen Map'),
+                      label: const LocalizedText('Fullscreen Map'),
                     ),
                   ],
                 ),
@@ -215,7 +215,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: 130,
-                        child: Text('Customer Phone', style: theme.textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary)),
+                        child: LocalizedText('Customer Phone', style: theme.textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary)),
                       ),
                       Expanded(
                         child: Text(
@@ -238,7 +238,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
               
               if (booking.notes.trim().isNotEmpty) ...[
                 const SizedBox(height: AppConstants.spaceSm),
-                Text('Customer Notes:', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+                LocalizedText('Customer Notes:', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
                 Container(
                   width: double.infinity,
@@ -265,7 +265,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             icon: const Icon(Icons.close_rounded, size: 18, color: AppTheme.error),
-                            label: const Text('Reject Booking', style: TextStyle(color: AppTheme.error)),
+                            label: const LocalizedText('Reject Booking', style: TextStyle(color: AppTheme.error)),
                             style: OutlinedButton.styleFrom(
                               side: const BorderSide(color: AppTheme.error),
                               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -288,7 +288,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                         Expanded(
                           child: ElevatedButton.icon(
                             icon: const Icon(Icons.check_rounded, size: 18),
-                            label: const Text('Accept Booking'),
+                            label: const LocalizedText('Accept Booking'),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppTheme.success,
                               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -314,7 +314,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                        label: const Text('Mark as In Progress'),
+                        label: const LocalizedText('Mark as In Progress'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
@@ -323,7 +323,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                           if (context.mounted) {
                             Navigator.pop(context);
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Booking marked in progress')),
+                              const SnackBar(content: LocalizedText('Booking marked in progress')),
                             );
                           }
                         },
@@ -334,7 +334,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
-                        label: const Text('Mark as Completed'),
+                        label: const LocalizedText('Mark as Completed'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.success,
                           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -344,7 +344,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                           if (context.mounted) {
                             Navigator.pop(context);
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Booking marked as completed!')),
+                              const SnackBar(content: LocalizedText('Booking marked as completed!')),
                             );
                           }
                         },
@@ -359,8 +359,7 @@ class ProviderBookingDetailsSheet extends StatelessWidget {
                       color: AppTheme.surfaceVariant,
                       borderRadius: BorderRadius.circular(AppConstants.radiusMd),
                     ),
-                    child: Text(
-                      'Booking Status: ${status.toUpperCase()}',
+                    child: LocalizedText('Booking Status: ${status.toUpperCase()}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: status == 'cancelled' ? AppTheme.error : AppTheme.success,

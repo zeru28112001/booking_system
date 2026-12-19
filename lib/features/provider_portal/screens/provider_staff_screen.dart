@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/localization/app_language_provider.dart';
@@ -48,8 +49,8 @@ class ProviderStaffScreen extends StatelessWidget {
           if (staff.isEmpty) {
             return AppEmptyState(
               icon: Icons.people_outline_rounded,
-              title: 'No staff members added',
-              subtitle: 'Add staff members to allow customers to choose specific specialists.',
+              title: context.read<AppLanguageProvider>().translateText('No staff members added'),
+              subtitle: context.read<AppLanguageProvider>().translateText('Add staff members to allow customers to choose specific specialists.'),
               actionLabel: langProvider.translate('add_staff'),
               onAction: () => _openSheet(context),
             );

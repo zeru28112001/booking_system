@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import '../../admin_portal/data/models/promo_banner_model.dart';
 
 /// Single Promo Banner strip widget.
@@ -226,8 +226,8 @@ class _PromoBannerCarouselState extends State<PromoBannerCarousel> {
   @override
   Widget build(BuildContext context) {
     if (widget.banners.isEmpty) {
-      return const PromoBanner(
-        title: '20% off your first booking',
+      return PromoBanner(
+        title: context.read<AppLanguageProvider>().translateText('20% off your first booking'),
         subtitle: "New to Zeru' Booking? Try a top-rated local pro.",
       );
     }

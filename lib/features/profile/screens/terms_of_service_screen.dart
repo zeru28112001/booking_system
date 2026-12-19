@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/localization/app_language_provider.dart';
 
 class TermsOfServiceScreen extends StatelessWidget {
   const TermsOfServiceScreen({super.key});
@@ -37,13 +37,13 @@ class TermsOfServiceScreen extends StatelessWidget {
             const SizedBox(height: AppConstants.spaceLg),
             _buildSection(
               theme,
-              title: '1. Agreement to Terms',
+              title: context.read<AppLanguageProvider>().translateText('1. Agreement to Terms'),
               content:
                   'By creating an account or accessing Booking System, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you may not use our services.',
             ),
             _buildSection(
               theme,
-              title: '2. Customer Booking Responsibilities',
+              title: context.read<AppLanguageProvider>().translateText('2. Customer Booking Responsibilities'),
               content:
                   'When making appointments through the platform:\n'
                   '• You agree to provide accurate contact information.\n'
@@ -52,19 +52,19 @@ class TermsOfServiceScreen extends StatelessWidget {
             ),
             _buildSection(
               theme,
-              title: '3. Service Provider Terms',
+              title: context.read<AppLanguageProvider>().translateText('3. Service Provider Terms'),
               content:
                   'Service providers listed on the platform agree to maintain valid business qualifications, deliver services professionally as advertised, and honor accepted appointments.',
             ),
             _buildSection(
               theme,
-              title: '4. Limitation of Liability',
+              title: context.read<AppLanguageProvider>().translateText('4. Limitation of Liability'),
               content:
                   'Booking System acts as a platform connecting customers with service providers. While we review provider accounts, we are not liable for direct disputes arising from service quality or third-party interactions.',
             ),
             _buildSection(
               theme,
-              title: '5. Account Termination',
+              title: context.read<AppLanguageProvider>().translateText('5. Account Termination'),
               content:
                   'We reserve the right to suspend or terminate accounts that violate platform policies, engage in fraudulent behavior, or post misleading service listings.',
             ),

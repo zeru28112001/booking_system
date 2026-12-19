@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -32,7 +34,7 @@ class _BookingLocationMapScreenState extends State<BookingLocationMapScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.my_location_rounded),
-            tooltip: 'Re-center Pin',
+            tooltip: context.read<AppLanguageProvider>().translateText('Re-center Pin'),
             onPressed: () {
               _mapController.move(pos, 16.0);
             },

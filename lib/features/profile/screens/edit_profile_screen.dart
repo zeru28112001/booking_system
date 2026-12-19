@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -6,7 +8,6 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../providers/profile_provider.dart';
 
-import '../../../core/localization/app_language_provider.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -46,7 +47,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (!mounted) return;
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile updated successfully!')),
+        const SnackBar(content: LocalizedText('Profile updated successfully!')),
       );
       context.pop();
     }
@@ -72,7 +73,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             children: [
               AppTextField(
                 controller: _nameController,
-                label: 'Full Name',
+                label: context.read<AppLanguageProvider>().translateText('Full Name'),
                 prefixIcon: Icons.person_outline_rounded,
                 validator: (val) =>
                     val == null || val.trim().isEmpty ? lang.translate('name_required') : null,
@@ -80,7 +81,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: _emailController,
-                label: 'Email Address',
+                label: context.read<AppLanguageProvider>().translateText('Email Address'),
                 prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
                 validator: (val) =>
@@ -89,7 +90,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(
                 controller: TextEditingController(text: profile?.phone ?? ''),
-                label: 'Phone Number (Read Only)',
+                label: context.read<AppLanguageProvider>().translateText('Phone Number (Read Only)'),
                 prefixIcon: Icons.phone_outlined,
                 readOnly: true,
               ),

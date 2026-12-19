@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -28,17 +30,17 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Reject $shopName?'),
+        title: LocalizedText('Reject $shopName?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Please state the reason for verification rejection:'),
+            const LocalizedText('Please state the reason for verification rejection:'),
             const SizedBox(height: AppConstants.spaceSm),
             TextField(
               controller: reasonController,
-              decoration: const InputDecoration(
-                hintText: 'e.g. Invalid business license or address',
+              decoration: InputDecoration(
+                hintText: context.read<AppLanguageProvider>().translateText('e.g. Invalid business license or address'),
               ),
             ),
           ],
@@ -46,7 +48,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const LocalizedText('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
@@ -57,10 +59,10 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                   );
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Verification rejected for $shopName')),
+                SnackBar(content: LocalizedText('Verification rejected for $shopName')),
               );
             },
-            child: const Text('Reject Verification'),
+            child: const LocalizedText('Reject Verification'),
           ),
         ],
       ),
@@ -72,17 +74,17 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Reject Profile Request for $shopName?'),
+        title: LocalizedText('Reject Profile Request for $shopName?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Please state the reason for rejecting this change request:'),
+            const LocalizedText('Please state the reason for rejecting this change request:'),
             const SizedBox(height: AppConstants.spaceSm),
             TextField(
               controller: reasonController,
-              decoration: const InputDecoration(
-                hintText: 'e.g. Unverified address update',
+              decoration: InputDecoration(
+                hintText: context.read<AppLanguageProvider>().translateText('e.g. Unverified address update'),
               ),
             ),
           ],
@@ -90,7 +92,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const LocalizedText('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
@@ -101,10 +103,10 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                   );
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Profile request rejected for $shopName')),
+                SnackBar(content: LocalizedText('Profile request rejected for $shopName')),
               );
             },
-            child: const Text('Reject Request'),
+            child: const LocalizedText('Reject Request'),
           ),
         ],
       ),
@@ -124,12 +126,12 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
           child: Scaffold(
             appBar: AppBar(
               centerTitle: false,
-              title: const Text('Provider & Request Queue'),
+              title: const LocalizedText('Provider & Request Queue'),
               actions: [
                 IconButton(
                   icon: const Icon(Icons.refresh_rounded),
                   onPressed: () => admin.fetchAdminDashboardData(),
-                  tooltip: 'Refresh Providers',
+                  tooltip: context.read<AppLanguageProvider>().translateText('Refresh Providers'),
                 ),
               ],
               bottom: TabBar(
@@ -138,7 +140,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                   Tab(
                     child: Row(
                       children: [
-                        const Text('Verifications'),
+                        const LocalizedText('Verifications'),
                         if (pendingVerifications.isNotEmpty) ...[
                           const SizedBox(width: 6),
                           _buildBadge(pendingVerifications.length, AppTheme.warning),
@@ -149,7 +151,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                   Tab(
                     child: Row(
                       children: [
-                        const Text('Profile Requests'),
+                        const LocalizedText('Profile Requests'),
                         if (pendingRequests.isNotEmpty) ...[
                           const SizedBox(width: 6),
                           _buildBadge(pendingRequests.length, AppTheme.info),
@@ -186,8 +188,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
         color: color,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Text(
-        '$count',
+      child: LocalizedText('$count',
         style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
       ),
     );
@@ -197,14 +198,14 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
     if (pending.isEmpty) {
       return RefreshIndicator(
         onRefresh: () => admin.fetchAdminDashboardData(),
-        child: const SingleChildScrollView(
+        child: SingleChildScrollView(
           physics: AlwaysScrollableScrollPhysics(),
           child: SizedBox(
             height: 400,
             child: AppEmptyState(
               icon: Icons.verified_user_outlined,
-              title: 'Verification Queue Clear',
-              subtitle: 'All provider verification applications have been reviewed.',
+              title: context.read<AppLanguageProvider>().translateText('Verification Queue Clear'),
+              subtitle: context.read<AppLanguageProvider>().translateText('All provider verification applications have been reviewed.'),
             ),
           ),
         ),
@@ -247,7 +248,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(p.shopName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                          Text('${p.categoryName} · ${p.phone}', style: theme.textTheme.bodySmall),
+                          LocalizedText('${p.categoryName} · ${p.phone}', style: theme.textTheme.bodySmall),
                           Text(p.address, style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
                         ],
                       ),
@@ -261,19 +262,19 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(foregroundColor: AppTheme.error),
                         onPressed: () => _showRejectDialog(context, p.id, p.shopName),
-                        child: const Text('Reject'),
+                        child: const LocalizedText('Reject'),
                       ),
                     ),
                     const SizedBox(width: AppConstants.spaceMd),
                     Expanded(
                       child: ElevatedButton.icon(
                         icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
-                        label: const Text('Approve Provider'),
+                        label: const LocalizedText('Approve Provider'),
                         style: ElevatedButton.styleFrom(backgroundColor: AppTheme.success),
                         onPressed: () {
                           admin.approveProvider(p.id);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('${p.shopName} verified successfully!')),
+                            SnackBar(content: LocalizedText('${p.shopName} verified successfully!')),
                           );
                         },
                       ),
@@ -293,14 +294,14 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
     if (requests.isEmpty) {
       return RefreshIndicator(
         onRefresh: () => admin.fetchPendingProfileRequests(),
-        child: const SingleChildScrollView(
+        child: SingleChildScrollView(
           physics: AlwaysScrollableScrollPhysics(),
           child: SizedBox(
             height: 400,
             child: AppEmptyState(
               icon: Icons.published_with_changes_rounded,
-              title: 'No Pending Profile Requests',
-              subtitle: 'No provider profile edit requests awaiting admin approval.',
+              title: context.read<AppLanguageProvider>().translateText('No Pending Profile Requests'),
+              subtitle: context.read<AppLanguageProvider>().translateText('No provider profile edit requests awaiting admin approval.'),
             ),
           ),
         ),
@@ -345,7 +346,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(req.providerName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                          Text('Requested profile update', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.info)),
+                          LocalizedText('Requested profile update', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.info)),
                         ],
                       ),
                     ),
@@ -361,16 +362,16 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Requested Changes:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                      const LocalizedText('Requested Changes:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                       const SizedBox(height: 4),
                       for (final entry in changes.entries)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 2),
                           child: Row(
                             children: [
-                              Text('${entry.key}: ', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                              LocalizedText('${entry.key}: ', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                               Expanded(
-                                child: Text('${entry.value}', style: const TextStyle(fontSize: 13, color: AppTheme.primary)),
+                                child: LocalizedText('${entry.value}', style: const TextStyle(fontSize: 13, color: AppTheme.primary)),
                               ),
                             ],
                           ),
@@ -385,14 +386,14 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(foregroundColor: AppTheme.error),
                         onPressed: () => _showProfileRequestRejectDialog(context, req.id, req.providerName),
-                        child: const Text('Reject Request'),
+                        child: const LocalizedText('Reject Request'),
                       ),
                     ),
                     const SizedBox(width: AppConstants.spaceMd),
                     Expanded(
                       child: ElevatedButton.icon(
                         icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
-                        label: const Text('Approve Changes'),
+                        label: const LocalizedText('Approve Changes'),
                         style: ElevatedButton.styleFrom(backgroundColor: AppTheme.success),
                         onPressed: () async {
                           final ok = await admin.approveProfileRequest(req.id);
@@ -436,7 +437,7 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
             controller: _searchController,
             onChanged: (val) => setState(() => _searchQuery = val.trim()),
             decoration: InputDecoration(
-              hintText: 'Search provider name, category or phone...',
+              hintText: context.read<AppLanguageProvider>().translateText('Search provider name, category or phone...'),
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
@@ -475,9 +476,8 @@ class _AdminProvidersScreenState extends State<AdminProvidersScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(p.shopName, style: const TextStyle(fontWeight: FontWeight.bold)),
-                            Text('${p.categoryName} · ${p.phone}', style: theme.textTheme.bodySmall),
-                            Text(
-                              'Modes: ${p.isShop ? "Shop" : ""}${p.isShop && p.isHomeService ? " & " : ""}${p.isHomeService ? "Home" : ""}',
+                            LocalizedText('${p.categoryName} · ${p.phone}', style: theme.textTheme.bodySmall),
+                            LocalizedText('Modes: ${p.isShop ? "Shop" : ""}${p.isShop && p.isHomeService ? " & " : ""}${p.isHomeService ? "Home" : ""}',
                               style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.primary, fontWeight: FontWeight.w600),
                             ),
                           ],

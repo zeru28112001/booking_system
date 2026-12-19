@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/localization/app_language_provider.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
@@ -37,13 +37,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
             const SizedBox(height: AppConstants.spaceLg),
             _buildSection(
               theme,
-              title: '1. Introduction',
+              title: context.read<AppLanguageProvider>().translateText('1. Introduction'),
               content:
                   'Welcome to Booking System. We respect your privacy and are committed to protecting your personal data. This privacy policy informs you about how we look after your personal data when you visit or use our application and tells you about your privacy rights.',
             ),
             _buildSection(
               theme,
-              title: '2. Information We Collect',
+              title: context.read<AppLanguageProvider>().translateText('2. Information We Collect'),
               content:
                   'We collect and process the following types of information when you use our service:\n'
                   '• Personal Identification: Name, phone number, email address, and profile details.\n'
@@ -52,7 +52,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             ),
             _buildSection(
               theme,
-              title: '3. How We Use Your Data',
+              title: context.read<AppLanguageProvider>().translateText('3. How We Use Your Data'),
               content:
                   'Your data is processed strictly for legitimate operational purposes, including:\n'
                   '• Facilitating and confirming service bookings between customers and providers.\n'
@@ -61,13 +61,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
             ),
             _buildSection(
               theme,
-              title: '4. Data Security & Protection',
+              title: context.read<AppLanguageProvider>().translateText('4. Data Security & Protection'),
               content:
                   'We implement robust security measures including encrypted transport (HTTPS/TLS) and secure token authentication to safeguard your information against unauthorized access, loss, or misuse.',
             ),
             _buildSection(
               theme,
-              title: '5. Contact Us',
+              title: context.read<AppLanguageProvider>().translateText('5. Contact Us'),
               content:
                   'If you have any questions or requests regarding this Privacy Policy or your personal data, please contact our support team at support@bookingsystem.mm or 09 123 456 780.',
             ),

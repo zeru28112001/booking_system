@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/localization/app_language_provider.dart';
 import '../providers/auth_provider.dart';
 
 class PhoneAuthScreen extends StatefulWidget {
@@ -83,7 +84,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           setState(() => _isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('${context.read<AppLanguageProvider>().translate('phone_verification')}: ${e.message}'),
+              content: LocalizedText('${context.read<AppLanguageProvider>().translate('phone_verification')}: ${e.message}'),
               backgroundColor: AppTheme.error,
             ),
           );
@@ -98,7 +99,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           _startTimer();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('${context.read<AppLanguageProvider>().translate('otp_sent_success')} $formattedPhone'),
+              content: LocalizedText('${context.read<AppLanguageProvider>().translate('otp_sent_success')} $formattedPhone'),
               backgroundColor: AppTheme.success,
             ),
           );
@@ -111,7 +112,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       if (!mounted) return;
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: ${e.toString()}'), backgroundColor: AppTheme.error),
+        SnackBar(content: LocalizedText('Error: ${e.toString()}'), backgroundColor: AppTheme.error),
       );
     }
   }
@@ -139,7 +140,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${context.read<AppLanguageProvider>().translate('invalid_otp')} ${e.toString()}'),
+          content: LocalizedText('${context.read<AppLanguageProvider>().translate('invalid_otp')} ${e.toString()}'),
           backgroundColor: AppTheme.error,
         ),
       );
@@ -187,7 +188,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login error: ${e.toString()}'), backgroundColor: AppTheme.error),
+        SnackBar(content: LocalizedText('Login error: ${e.toString()}'), backgroundColor: AppTheme.error),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -327,7 +328,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                       color: AppTheme.onBackground,
                     ),
                     decoration: InputDecoration(
-                      hintText: '••••••',
+                      hintText: context.read<AppLanguageProvider>().translateText('••••••'),
                       counterText: '',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
@@ -347,7 +348,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                             _otpController.clear();
                           });
                         },
-                        child: const Text('Change Number'),
+                        child: const LocalizedText('Change Number'),
                       ),
                       TextButton(
                         onPressed: _timerSeconds == 0 ? _sendOtp : null,
@@ -388,8 +389,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text(
-                              'Verify & Continue',
+                          : const LocalizedText('Verify & Continue',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,

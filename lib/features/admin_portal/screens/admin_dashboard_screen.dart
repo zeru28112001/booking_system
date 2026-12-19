@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -33,17 +35,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Admin Dashboard'),
+        title: const LocalizedText('Admin Dashboard'),
         actions: [
           const NotificationBellIconButton(),
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh Data',
+            tooltip: context.read<AppLanguageProvider>().translateText('Refresh Data'),
             onPressed: () => context.read<AdminPortalProvider>().fetchAdminDashboardData(),
           ),
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: AppTheme.error),
-            tooltip: 'Logout Admin',
+            tooltip: context.read<AppLanguageProvider>().translateText('Logout Admin'),
             onPressed: () async {
               final authProvider = context.read<AuthProvider>();
               final router = GoRouter.of(context);
@@ -95,8 +97,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           children: [
                             const Icon(Icons.payments_rounded, color: Colors.white70, size: 20),
                             const SizedBox(width: AppConstants.spaceXs),
-                            Text(
-                              'Total Gross Revenue (GMV)',
+                            LocalizedText('Total Gross Revenue (GMV)',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: Colors.white70,
                                 fontWeight: FontWeight.w600,
@@ -129,28 +130,28 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     children: [
                       _buildMetricCard(
                         context,
-                        title: 'Total Customers',
+                        title: context.read<AppLanguageProvider>().translateText('Total Customers'),
                         value: '${admin.totalCustomersCount}',
                         icon: Icons.people_outline_rounded,
                         color: AppTheme.primary,
                       ),
                       _buildMetricCard(
                         context,
-                        title: 'Total Providers',
+                        title: context.read<AppLanguageProvider>().translateText('Total Providers'),
                         value: '${admin.providers.length}',
                         icon: Icons.storefront_rounded,
                         color: AppTheme.info,
                       ),
                       _buildMetricCard(
                         context,
-                        title: 'Pending Verifications',
+                        title: context.read<AppLanguageProvider>().translateText('Pending Verifications'),
                         value: '$pendingVerifyCount',
                         icon: Icons.hourglass_top_rounded,
                         color: AppTheme.warning,
                       ),
                       _buildMetricCard(
                         context,
-                        title: 'Total Bookings',
+                        title: context.read<AppLanguageProvider>().translateText('Total Bookings'),
                         value: '${admin.totalBookingsCount}',
                         icon: Icons.calendar_today_rounded,
                         color: AppTheme.success,
@@ -161,8 +162,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
                   // Quick Action Queue Alerts
                   if (pendingVerifyCount > 0 || pendingRequestCount > 0) ...[
-                    Text(
-                      'Action Required',
+                    LocalizedText('Action Required',
                       style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: AppConstants.spaceSm),
@@ -183,13 +183,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    '$pendingVerifyCount Provider Verification Applications',
+                                  LocalizedText('$pendingVerifyCount Provider Verification Applications',
                                     style: const TextStyle(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 2),
-                                  Text(
-                                    'Review store details & business documents',
+                                  LocalizedText('Review store details & business documents',
                                     style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                                   ),
                                 ],
@@ -215,13 +213,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    '$pendingRequestCount Profile Edit Approval Requests',
+                                  LocalizedText('$pendingRequestCount Profile Edit Approval Requests',
                                     style: const TextStyle(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(height: 2),
-                                  Text(
-                                    'Providers requested changes to isShop, isHomeService, or Store Name',
+                                  LocalizedText('Providers requested changes to isShop, isHomeService, or Store Name',
                                     style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary),
                                   ),
                                 ],
@@ -248,17 +244,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           children: [
                             const Icon(Icons.speed_rounded, color: AppTheme.primary, size: 20),
                             const SizedBox(width: AppConstants.spaceSm),
-                            Text('Platform Operational Status', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                            LocalizedText('Platform Operational Status', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
                           ],
                         ),
                         const Divider(height: AppConstants.spaceLg),
                         _buildStatusRow(
-                          label: 'Maintenance Mode',
+                          label: context.read<AppLanguageProvider>().translateText('Maintenance Mode'),
                           value: admin.systemSettings.isMaintenanceMode ? 'Active (Offline)' : 'Inactive (Live)',
                           isOK: !admin.systemSettings.isMaintenanceMode,
                         ),
                         _buildStatusRow(
-                          label: 'Support Contact',
+                          label: context.read<AppLanguageProvider>().translateText('Support Contact'),
                           value: admin.systemSettings.supportPhone,
                           isOK: true,
                         ),

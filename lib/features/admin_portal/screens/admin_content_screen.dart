@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -21,7 +23,7 @@ class _AdminContentScreenState extends State<AdminContentScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Content & Marketing'),
+        title: const LocalizedText('Content & Marketing'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: Padding(
@@ -30,12 +32,12 @@ class _AdminContentScreenState extends State<AdminContentScreen> {
               segments: const [
                 ButtonSegment<int>(
                   value: 0,
-                  label: Text('Categories'),
+                  label: LocalizedText('Categories'),
                   icon: Icon(Icons.category_rounded, size: 18),
                 ),
                 ButtonSegment<int>(
                   value: 1,
-                  label: Text('Promo Banners'),
+                  label: LocalizedText('Promo Banners'),
                   icon: Icon(Icons.view_carousel_rounded, size: 18),
                 ),
               ],
@@ -126,8 +128,8 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
                 TextField(
                   controller: nameController,
                   decoration: InputDecoration(
-                    labelText: 'Category Name',
-                    hintText: 'e.g. Hair & Beauty',
+                    labelText: context.read<AppLanguageProvider>().translateText('Category Name'),
+                    hintText: context.read<AppLanguageProvider>().translateText('e.g. Hair & Beauty'),
                     errorText: nameError,
                   ),
                   onChanged: (val) {
@@ -140,8 +142,8 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
                 TextField(
                   controller: iconController,
                   decoration: InputDecoration(
-                    labelText: 'Icon Name / Key',
-                    hintText: 'e.g. content_cut, spa, cleaning',
+                    labelText: context.read<AppLanguageProvider>().translateText('Icon Name / Key'),
+                    hintText: context.read<AppLanguageProvider>().translateText('e.g. content_cut, spa, cleaning'),
                     suffixIcon: Icon(_getCategoryIcon(iconController.text.trim())),
                   ),
                   onChanged: (_) => setDialogState(() {}),
@@ -151,7 +153,7 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
+                child: const LocalizedText('Cancel'),
               ),
               ElevatedButton(
                 onPressed: () async {
@@ -193,12 +195,12 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Delete ${category.name}?'),
-        content: const Text('Are you sure you want to remove this service category?'),
+        title: LocalizedText('Delete ${category.name}?'),
+        content: const LocalizedText('Are you sure you want to remove this service category?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Keep it'),
+            child: const LocalizedText('Keep it'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
@@ -215,7 +217,7 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
                 );
               }
             },
-            child: const Text('Delete Category'),
+            child: const LocalizedText('Delete Category'),
           ),
         ],
       ),
@@ -241,13 +243,12 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'Active Categories (${categories.length})',
+                  LocalizedText('Active Categories (${categories.length})',
                     style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   ElevatedButton.icon(
                     icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('Add Category'),
+                    label: const LocalizedText('Add Category'),
                     onPressed: () => _showCategoryDialog(context),
                   ),
                 ],
@@ -255,14 +256,14 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
             ),
             Expanded(
               child: categories.isEmpty
-                  ? const SingleChildScrollView(
+                  ? SingleChildScrollView(
                       physics: AlwaysScrollableScrollPhysics(),
                       child: SizedBox(
                         height: 350,
                         child: AppEmptyState(
                           icon: Icons.category_outlined,
-                          title: 'No Categories Found',
-                          subtitle: 'Add categories for providers to list their services.',
+                          title: context.read<AppLanguageProvider>().translateText('No Categories Found'),
+                          subtitle: context.read<AppLanguageProvider>().translateText('Add categories for providers to list their services.'),
                         ),
                       ),
                     )
@@ -296,18 +297,18 @@ class _AdminCategoriesViewState extends State<AdminCategoriesView> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(c.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                                    Text('Key: ${c.iconName}', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
+                                    LocalizedText('Key: ${c.iconName}', style: theme.textTheme.bodySmall?.copyWith(color: AppTheme.textSecondary)),
                                   ],
                                 ),
                               ),
                               IconButton(
                                 icon: const Icon(Icons.edit_rounded, color: AppTheme.primary, size: 20),
-                                tooltip: 'Edit Category',
+                                tooltip: context.read<AppLanguageProvider>().translateText('Edit Category'),
                                 onPressed: () => _showCategoryDialog(context, c),
                               ),
                               IconButton(
                                 icon: const Icon(Icons.delete_outline_rounded, color: AppTheme.error, size: 20),
-                                tooltip: 'Delete Category',
+                                tooltip: context.read<AppLanguageProvider>().translateText('Delete Category'),
                                 onPressed: () => _confirmDeleteCategory(context, c),
                               ),
                             ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -135,7 +136,7 @@ class SettingsScreen extends StatelessWidget {
                               },
                               child: Row(
                                 children: [
-                                  const Text('🇬🇧 ', style: TextStyle(fontSize: 18)),
+                                  const LocalizedText('🇬🇧 ', style: TextStyle(fontSize: 18)),
                                   Text(langProvider.translate('english')),
                                   if (!langProvider.isMyanmar)
                                     const Spacer(),
@@ -155,7 +156,7 @@ class SettingsScreen extends StatelessWidget {
                               },
                               child: Row(
                                 children: [
-                                  const Text('🇲🇲 ', style: TextStyle(fontSize: 18)),
+                                  const LocalizedText('🇲🇲 ', style: TextStyle(fontSize: 18)),
                                   Text(langProvider.translate('myanmar')),
                                   if (langProvider.isMyanmar)
                                     const Spacer(),
@@ -203,7 +204,7 @@ class SettingsScreen extends StatelessWidget {
                     leading: const Icon(Icons.info_outline_rounded,
                         color: AppTheme.primary),
                     title: Text(langProvider.translate('app_version')),
-                    subtitle: const Text('v1.0.1 (Build 3)'),
+                    subtitle: const LocalizedText('v1.0.1 (Build 3)'),
                   ),
                 ],
               ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_button.dart';
@@ -59,8 +59,8 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
           if (current == null) {
             return AppEmptyState(
               icon: Icons.event_busy_outlined,
-              title: 'Booking not found',
-              subtitle: 'We could not load the booking you just made.',
+              title: context.read<AppLanguageProvider>().translateText('Booking not found'),
+              subtitle: context.read<AppLanguageProvider>().translateText('We could not load the booking you just made.'),
               actionLabel: 'Back to home',
               onAction: () => context.go('/home'),
             );
@@ -73,10 +73,9 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 const SizedBox(height: AppConstants.spaceMd),
                 const AnimatedSuccessCheckmark(size: 88),
                 const SizedBox(height: AppConstants.spaceLg),
-                Text('Booking Confirmed!', style: theme.textTheme.headlineLarge),
+                LocalizedText('Booking Confirmed!', style: theme.textTheme.headlineLarge),
                 const SizedBox(height: AppConstants.spaceSm),
-                Text(
-                  'Your request is with ${current.providerName}. '
+                LocalizedText('Your request is with ${current.providerName}. '
                   'They will confirm your ${current.serviceName} appointment soon.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
@@ -102,14 +101,14 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppButton(
-                    label: 'View Booking',
+                    label: context.read<AppLanguageProvider>().translateText('View Booking'),
                     icon: Icons.event_note_outlined,
                     onPressed: () =>
                         context.pushReplacement('/booking/${widget.bookingId}'),
                   ),
                   const SizedBox(height: AppConstants.spaceSm),
                   AppOutlinedButton(
-                    label: 'Back to Home',
+                    label: context.read<AppLanguageProvider>().translateText('Back to Home'),
                     onPressed: () => context.go('/home'),
                   ),
                 ],

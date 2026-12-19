@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -74,31 +76,30 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
                     children: [
                       AppTextField(
                         controller: nameController,
-                        label: 'Group Name (e.g. Spa, Hair, Nails)',
+                        label: context.read<AppLanguageProvider>().translateText('Group Name (e.g. Spa, Hair, Nails)'),
                         prefixIcon: Icons.label_outlined,
                         validator: (val) => val == null || val.trim().isEmpty ? 'Group name required' : null,
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
                       AppTextField(
                         controller: nameMmController,
-                        label: 'Group Name (Myanmar)',
+                        label: context.read<AppLanguageProvider>().translateText('Group Name (Myanmar)'),
                         prefixIcon: Icons.translate_rounded,
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
                       AppTextField(
                         controller: descController,
-                        label: 'Description (Optional)',
+                        label: context.read<AppLanguageProvider>().translateText('Description (Optional)'),
                         prefixIcon: Icons.description_outlined,
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
                       AppTextField(
                         controller: descMmController,
-                        label: 'Description (Myanmar)',
+                        label: context.read<AppLanguageProvider>().translateText('Description (Myanmar)'),
                         prefixIcon: Icons.translate_rounded,
                       ),
                       const SizedBox(height: AppConstants.spaceMd),
-                      Text(
-                        'Select Category Icon',
+                      LocalizedText('Select Category Icon',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
@@ -137,7 +138,7 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogCtx),
-                  child: const Text('Cancel'),
+                  child: const LocalizedText('Cancel'),
                 ),
                 Consumer<ProviderPortalProvider>(
                   builder: (context, provider, _) {
@@ -186,12 +187,12 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete Service Group?'),
-        content: Text('Are you sure you want to delete "${group.name}"? Services assigned to this group will remain intact.'),
+        title: const LocalizedText('Delete Service Group?'),
+        content: LocalizedText('Are you sure you want to delete "${group.name}"? Services assigned to this group will remain intact.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const LocalizedText('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
@@ -200,7 +201,7 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
               final provider = context.read<ProviderPortalProvider>();
               await provider.deleteServiceGroup(group.id);
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.white)),
+            child: const LocalizedText('Delete', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -213,7 +214,7 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Service Groups'),
+        title: const LocalizedText('Manage Service Groups'),
       ),
       body: Consumer<ProviderPortalProvider>(
         builder: (context, provider, _) {
@@ -226,8 +227,8 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
           if (groups.isEmpty) {
             return AppEmptyState(
               icon: Icons.category_outlined,
-              title: 'No Service Groups Yet',
-              subtitle: 'Organize your shop services into categories like Spa, Hair, Nails, or Massages.',
+              title: context.read<AppLanguageProvider>().translateText('No Service Groups Yet'),
+              subtitle: context.read<AppLanguageProvider>().translateText('Organize your shop services into categories like Spa, Hair, Nails, or Massages.'),
               actionLabel: 'Add First Group',
               onAction: () => _openGroupDialog(),
             );
@@ -298,7 +299,7 @@ class _ProviderServiceGroupsScreenState extends State<ProviderServiceGroupsScree
         heroTag: null,
         onPressed: () => _openGroupDialog(),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Add Service Group'),
+        label: const LocalizedText('Add Service Group'),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
-import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter/services.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
@@ -33,24 +34,24 @@ class BookingSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SummaryRow(label: 'Provider', value: booking.providerName),
-          _SummaryRow(label: 'Service', value: booking.serviceName),
+          _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Provider'), value: booking.providerName),
+          _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Service'), value: booking.serviceName),
           if (booking.staffName != null && booking.staffName!.isNotEmpty)
-            _SummaryRow(label: 'Staff', value: booking.staffName!),
-          _SummaryRow(label: 'Date', value: AppFormatters.dateLabel(booking.date)),
+            _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Staff'), value: booking.staffName!),
+          _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Date'), value: AppFormatters.dateLabel(booking.date)),
           _SummaryRow(
-            label: 'Time',
+            label: context.read<AppLanguageProvider>().translateText('Time'),
             value: AppFormatters.timeLabel(booking.timeSlot),
           ),
           _SummaryRow(
-            label: 'Duration',
+            label: context.read<AppLanguageProvider>().translateText('Duration'),
             value: AppFormatters.durationLabel(booking.durationMinutes),
           ),
-          _SummaryRow(label: 'Address', value: booking.address),
+          _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Address'), value: booking.address),
           if (booking.notes.isNotEmpty)
-            _SummaryRow(label: 'Notes', value: booking.notes),
+            _SummaryRow(label: context.read<AppLanguageProvider>().translateText('Notes'), value: booking.notes),
           _SummaryRow(
-            label: 'Payment',
+            label: context.read<AppLanguageProvider>().translateText('Payment'),
             value: paymentName,
           ),
           const Divider(height: AppConstants.spaceLg),
@@ -89,8 +90,7 @@ class BookingSummaryCard extends StatelessWidget {
                       const Icon(Icons.info_outline_rounded,
                           size: 18, color: AppTheme.primary),
                       const SizedBox(width: AppConstants.spaceXs),
-                      Text(
-                        'Payment Info',
+                      LocalizedText('Payment Info',
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: AppTheme.primary,
@@ -100,8 +100,7 @@ class BookingSummaryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: AppConstants.spaceSm),
                   if (pmConfig.accountName.isNotEmpty) ...[
-                    Text(
-                      'Account Name: ${pmConfig.accountName}',
+                    LocalizedText('Account Name: ${pmConfig.accountName}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w500,
                       ),
@@ -112,8 +111,7 @@ class BookingSummaryCard extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            'Account / Phone: ${pmConfig.accountNumber}',
+                          child: LocalizedText('Account / Phone: ${pmConfig.accountNumber}',
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w600,
                               color: AppTheme.primary,
@@ -122,7 +120,7 @@ class BookingSummaryCard extends StatelessWidget {
                         ),
                         IconButton(
                           icon: const Icon(Icons.copy_rounded, size: 16),
-                          tooltip: 'Copy account number',
+                          tooltip: context.read<AppLanguageProvider>().translateText('Copy account number'),
                           visualDensity: VisualDensity.compact,
                           onPressed: () {
                             Clipboard.setData(
@@ -130,7 +128,7 @@ class BookingSummaryCard extends StatelessWidget {
                             );
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Account number copied to clipboard'),
+                                content: LocalizedText('Account number copied to clipboard'),
                                 duration: Duration(seconds: 2),
                               ),
                             );
@@ -141,8 +139,7 @@ class BookingSummaryCard extends StatelessWidget {
                     const SizedBox(height: 4),
                   ],
                   if (pmConfig.instructions.isNotEmpty) ...[
-                    Text(
-                      'Instructions: ${pmConfig.instructions}',
+                    LocalizedText('Instructions: ${pmConfig.instructions}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: AppTheme.textSecondary,
                       ),

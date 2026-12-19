@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -17,7 +18,6 @@ import '../widgets/saved_locations_bottom_sheet.dart';
 import '../../../core/providers/location_provider.dart';
 import '../providers/home_provider.dart';
 
-import '../../../core/localization/app_language_provider.dart';
 
 /// Phase 2 — Home & category discovery.
 /// UI only: all data arrives through [HomeProvider].
@@ -141,10 +141,10 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (home.categories.isEmpty) {
-      return const AppEmptyState(
+      return AppEmptyState(
         icon: Icons.category_outlined,
-        title: 'No categories yet',
-        subtitle: 'Service categories will appear here once they are available.',
+        title: context.read<AppLanguageProvider>().translateText('No categories yet'),
+        subtitle: context.read<AppLanguageProvider>().translateText('Service categories will appear here once they are available.'),
       );
     }
 

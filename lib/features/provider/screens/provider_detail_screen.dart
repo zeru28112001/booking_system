@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/localization/app_language_provider.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -106,8 +108,8 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
           if (provider == null) {
             return AppEmptyState(
               icon: Icons.storefront_outlined,
-              title: 'Provider not found',
-              subtitle: 'This provider may have been removed.',
+              title: context.read<AppLanguageProvider>().translateText('Provider not found'),
+              subtitle: context.read<AppLanguageProvider>().translateText('This provider may have been removed.'),
               actionLabel: 'Go back',
               onAction: () => context.pop(),
             );
@@ -140,16 +142,14 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Shop is Currently Busy / Closed Today',
+                              LocalizedText('Shop is Currently Busy / Closed Today',
                                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: AppTheme.warning,
                                     ),
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                'Not taking same-day bookings today. You can still schedule an appointment for upcoming days below.',
+                              LocalizedText('Not taking same-day bookings today. You can still schedule an appointment for upcoming days below.',
                                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                       color: AppTheme.onSurface,
                                     ),
@@ -199,8 +199,7 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
                       if (provider.reviews.isNotEmpty) ...[
                         const Divider(height: AppConstants.spaceXl),
                         const SizedBox(height: AppConstants.spaceLg),
-                        Text(
-                          'Reviews (${provider.reviewCount})',
+                        LocalizedText('Reviews (${provider.reviewCount})',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: AppConstants.spaceMd),
@@ -255,15 +254,13 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          '${selectedList.length} Services Selected',
+                        LocalizedText('${selectedList.length} Services Selected',
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.primary,
                               ),
                         ),
-                        Text(
-                          '${AppFormatters.durationLabel(totalDuration)} · ${AppFormatters.currency(totalPrice)}',
+                        LocalizedText('${AppFormatters.durationLabel(totalDuration)} · ${AppFormatters.currency(totalPrice)}',
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: AppTheme.onSurface,
@@ -305,8 +302,7 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
     final groups = _groupsOf(provider);
     if (groups.isEmpty) {
       return [
-        Text(
-          'No services listed yet.',
+        LocalizedText('No services listed yet.',
           style: theme.textTheme.bodyMedium?.copyWith(
             color: AppTheme.textSecondary,
           ),
@@ -316,7 +312,7 @@ class _ProviderDetailScreenState extends State<ProviderDetailScreen> {
 
     final services = _visibleServices(provider);
     return [
-      Text('Services', style: theme.textTheme.titleLarge),
+      LocalizedText('Services', style: theme.textTheme.titleLarge),
       const SizedBox(height: AppConstants.spaceMd),
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -431,10 +427,9 @@ class _MetaRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppConstants.spaceXs),
-        Text('(${provider.reviewCount} reviews)', style: theme.textTheme.bodySmall),
+        LocalizedText('(${provider.reviewCount} reviews)', style: theme.textTheme.bodySmall),
         const SizedBox(width: AppConstants.spaceSm),
-        Text(
-          '${provider.distanceKm.toStringAsFixed(1)} km away',
+        LocalizedText('${provider.distanceKm.toStringAsFixed(1)} km away',
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(width: AppConstants.spaceSm),

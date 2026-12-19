@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:booking_system/core/widgets/localized_text.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/localization/app_language_provider.dart';
@@ -61,7 +62,7 @@ class _ProviderScheduleScreenState extends State<ProviderScheduleScreen> {
     if (!mounted) return;
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Weekly working hours updated!')),
+        const SnackBar(content: LocalizedText('Weekly working hours updated!')),
       );
     }
   }
@@ -82,7 +83,7 @@ class _ProviderScheduleScreenState extends State<ProviderScheduleScreen> {
         title: Text(langProvider.translate('weekly_schedule_title')),
       ),
       body: _days.isEmpty
-          ? const Center(child: Text('No schedule configured'))
+          ? const Center(child: LocalizedText('No schedule configured'))
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppConstants.spaceMd),
               child: Column(
@@ -147,7 +148,7 @@ class _ProviderScheduleScreenState extends State<ProviderScheduleScreen> {
                                 ),
                                 const Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 4),
-                                  child: Text('–'),
+                                  child: LocalizedText('–'),
                                 ),
                                 InkWell(
                                   onTap: () => _selectTime(index, false),
