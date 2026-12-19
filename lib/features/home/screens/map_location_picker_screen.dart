@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geocoding/geocoding.dart';
@@ -105,7 +107,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
         if (mounted) {
           if (success) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Location saved successfully')),
+              SnackBar(content: Text(context.read<AppLanguageProvider>().translate('save_location'))),
             );
             Navigator.pop(context, newLocation);
           } else {
@@ -130,7 +132,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
     return showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Save Location'),
+        title: Text(context.read<AppLanguageProvider>().translate('save_location')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,11 +152,11 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(context.read<AppLanguageProvider>().translate('cancel')),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, labelCtrl.text),
-            child: const Text('Save'),
+            child: Text(context.read<AppLanguageProvider>().translate('save')),
           ),
         ],
       ),
@@ -165,7 +167,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pin Your Location'),
+        title: Text(context.read<AppLanguageProvider>().translate('pin_your_location')),
         actions: [
           if (!_isLoadingLocation)
             IconButton(
@@ -234,7 +236,7 @@ class _MapLocationPickerScreenState extends State<MapLocationPickerScreen> {
               ),
               child: _isSaving 
                   ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : const Text('Confirm Location', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  : Text(context.read<AppLanguageProvider>().translate('confirm_location'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ),
           ),
         ],

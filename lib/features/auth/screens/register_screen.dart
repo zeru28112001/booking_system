@@ -5,6 +5,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../core/localization/app_language_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_header.dart';
 
@@ -56,6 +57,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.pop()),
@@ -123,8 +125,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         AppTextField(
                           controller: _nameCtrl,
                           focusNode: _nameFocus,
-                          label: 'Full Name',
-                          hint: 'Your full name',
+                          label: lang.translate('full_name'),
+                          hint: lang.translate('full_name_hint'),
                           prefixIcon: Icons.person_outline_rounded,
                           keyboardType: TextInputType.name,
                           textInputAction: TextInputAction.next,
@@ -132,8 +134,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onFieldSubmitted: (_) =>
                               FocusScope.of(context).requestFocus(_phoneFocus),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty) return 'Full name is required';
-                            if (v.trim().length < 2) return 'Name must be at least 2 characters';
+                            if (v == null || v.trim().isEmpty) return lang.translate('name_required');
+                            if (v.trim().length < 2) return lang.translate('name_min');
                             return null;
                           },
                         ),
@@ -143,8 +145,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         AppTextField(
                           controller: _phoneCtrl,
                           focusNode: _phoneFocus,
-                          label: 'Phone Number',
-                          hint: 'e.g. 09123456789',
+                          label: lang.translate('phone_number'),
+                          hint: lang.translate('phone_hint'),
                           prefixIcon: Icons.phone_outlined,
                           keyboardType: TextInputType.phone,
                           textInputAction: TextInputAction.next,
@@ -152,8 +154,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onFieldSubmitted: (_) =>
                               FocusScope.of(context).requestFocus(_passwordFocus),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty) return 'Phone number is required';
-                            if (v.trim().length < 9) return 'Enter a valid phone number';
+                            if (v == null || v.trim().isEmpty) return lang.translate('phone_required');
+                            if (v.trim().length < 9) return lang.translate('phone_invalid');
                             return null;
                           },
                         ),
@@ -163,8 +165,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         AppTextField(
                           controller: _passwordCtrl,
                           focusNode: _passwordFocus,
-                          label: 'Password',
-                          hint: 'At least 6 characters',
+                          label: lang.translate('password'),
+                          hint: lang.translate('password_min'),
                           prefixIcon: Icons.lock_outline_rounded,
                           obscureText: true,
                           textInputAction: TextInputAction.next,
@@ -172,8 +174,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onFieldSubmitted: (_) =>
                               FocusScope.of(context).requestFocus(_confirmFocus),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Password is required';
-                            if (v.length < 6) return 'Password must be at least 6 characters';
+                            if (v == null || v.isEmpty) return lang.translate('password_required');
+                            if (v.length < 6) return lang.translate('password_min');
                             return null;
                           },
                         ),
@@ -183,15 +185,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         AppTextField(
                           controller: _confirmPasswordCtrl,
                           focusNode: _confirmFocus,
-                          label: 'Confirm Password',
-                          hint: 'Re-enter your password',
+                          label: lang.translate('confirm_password'),
+                          hint: lang.translate('confirm_password_hint'),
                           prefixIcon: Icons.lock_outline_rounded,
                           obscureText: true,
                           textInputAction: TextInputAction.done,
                           onFieldSubmitted: (_) => _onRegister(),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Please confirm your password';
-                            if (v != _passwordCtrl.text) return 'Passwords do not match';
+                            if (v == null || v.isEmpty) return lang.translate('password_required');
+                            if (v != _passwordCtrl.text) return lang.translate('passwords_not_match');
                             return null;
                           },
                         ),
@@ -200,7 +202,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         // Register button
                         Consumer<AuthProvider>(
                           builder: (context, auth, _) => AppButton(
-                            label: 'Create Account',
+                            label: lang.translate('create_account'),
                             isLoading: auth.isLoading,
                             onPressed: auth.isLoading ? null : _onRegister,
                           ),
@@ -212,7 +214,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Already have an account? ',
+                              lang.translate('already_have_account'),
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                             GestureDetector(
@@ -221,7 +223,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 context.pop();
                               },
                               child: Text(
-                                'Login',
+                                lang.translate('login'),
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                       color: AppTheme.primary,
                                       fontWeight: FontWeight.w600,

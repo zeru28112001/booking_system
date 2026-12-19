@@ -56,9 +56,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (profile == null) {
             return AppEmptyState(
               icon: Icons.person_off_outlined,
-              title: 'Profile not found',
-              subtitle: 'Could not load your account profile.',
-              actionLabel: 'Retry',
+              title: langProvider.translate('profile_not_found'),
+              subtitle: langProvider.translate('profile_not_found_sub'),
+              actionLabel: langProvider.translate('retry'),
               onAction: () => context.read<ProfileProvider>().fetchProfile(),
             );
           }
@@ -112,16 +112,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 if (context.watch<AuthProvider>().currentUser?.role == 'admin') ...[
                   _ProfileMenuItem(
                     icon: Icons.admin_panel_settings_rounded,
-                    title: 'Switch to Admin Portal',
-                    subtitle: 'Manage platform metrics, providers & bookings',
+                    title: langProvider.translate('switch_admin_portal'),
+                    subtitle: langProvider.translate('switch_admin_portal_desc'),
                     iconColor: AppTheme.primary,
                     onTap: () => context.go('/admin-dashboard'),
                   ),
                 ] else if (context.watch<AuthProvider>().currentUser?.role == 'provider') ...[
                   _ProfileMenuItem(
                     icon: Icons.storefront_rounded,
-                    title: 'Switch to Provider Portal',
-                    subtitle: 'Manage shop schedule, services & earnings',
+                    title: langProvider.translate('switch_provider_portal'),
+                    subtitle: langProvider.translate('switch_provider_portal_desc'),
                     iconColor: AppTheme.primary,
                     onTap: () => context.go('/provider-dashboard'),
                   ),

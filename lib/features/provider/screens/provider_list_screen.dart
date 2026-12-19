@@ -7,6 +7,7 @@ import '../../../core/widgets/app_error_state.dart';
 import '../../../core/widgets/skeletons/provider_card_skeleton.dart';
 import '../../../core/widgets/animations/staggered_entrance.dart';
 import '../../../core/widgets/animations/app_scale_button.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'dart:async';
 import '../providers/provider_list_provider.dart';
 import '../widgets/provider_card.dart';
@@ -98,6 +99,7 @@ class _ProviderListScreenState extends State<ProviderListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
@@ -106,7 +108,7 @@ class _ProviderListScreenState extends State<ProviderListScreen> {
                 controller: _searchController,
                 onChanged: _onSearchChanged,
                 decoration: InputDecoration(
-                  hintText: 'Search providers...',
+                  hintText: lang.translate('search_services'),
                   border: InputBorder.none,
                   hintStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color?.withAlpha(128)),
                 ),
@@ -137,7 +139,7 @@ class _ProviderListScreenState extends State<ProviderListScreen> {
           if (providers.isEmpty) {
             return AppEmptyState(
               icon: Icons.storefront_outlined,
-              title: 'No providers found',
+              title: lang.translate('no_results'),
               subtitle: widget.searchQuery != null && widget.searchQuery!.isNotEmpty
                   ? 'No providers found matching "${widget.searchQuery}". Try a different keyword.'
                   : 'We are still onboarding local pros in ${widget.categoryName ?? 'this category'}. '

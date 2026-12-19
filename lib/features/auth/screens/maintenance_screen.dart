@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
-// AppTheme.text not needed — using theme.textTheme directly
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 
 /// Shown when the admin has enabled Platform Maintenance Mode.
 /// Blocks customers and providers from using the app.
@@ -10,6 +11,7 @@ class MaintenanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = context.watch<AppLanguageProvider>();
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -40,7 +42,7 @@ class MaintenanceScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Text(
-                  'Under Maintenance',
+                  lang.translate('maintenance_title'),
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -37,7 +39,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(centerTitle: false, title: const Text('Confirmation')),
+      appBar: AppBar(centerTitle: false, title: Text(context.read<AppLanguageProvider>().translate('confirmation'))),
       body: Consumer<BookingProvider>(
         builder: (context, booking, _) {
           if (booking.isLoading && booking.booking == null) {

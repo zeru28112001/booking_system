@@ -5,6 +5,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/localization/app_language_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_header.dart';
 
@@ -53,6 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
@@ -74,9 +76,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // Header
-                        const AuthHeader(
-                          title: 'Welcome back!',
-                          subtitle: 'Sign in to book local services',
+                        AuthHeader(
+                          title: lang.translate('welcome_back'),
+                          subtitle: lang.translate('sign_in_subtitle'),
                         ),
                         const SizedBox(height: AppConstants.spaceXl),
 
@@ -114,8 +116,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         AppTextField(
                           controller: _phoneCtrl,
                           focusNode: _phoneFocus,
-                          label: 'Phone Number',
-                          hint: 'e.g. 09123456789',
+                          label: lang.translate('phone_number'),
+                          hint: lang.translate('phone_hint'),
                           prefixIcon: Icons.phone_outlined,
                           keyboardType: TextInputType.phone,
                           textInputAction: TextInputAction.next,
@@ -123,8 +125,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           onFieldSubmitted: (_) =>
                               FocusScope.of(context).requestFocus(_passwordFocus),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty) return 'Phone number is required';
-                            if (v.trim().length < 9) return 'Enter a valid phone number';
+                            if (v == null || v.trim().isEmpty) return lang.translate('phone_required');
+                            if (v.trim().length < 9) return lang.translate('phone_invalid');
                             return null;
                           },
                         ),
@@ -134,16 +136,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         AppTextField(
                           controller: _passwordCtrl,
                           focusNode: _passwordFocus,
-                          label: 'Password',
-                          hint: 'Enter your password',
+                          label: lang.translate('password'),
+                          hint: lang.translate('enter_password'),
                           prefixIcon: Icons.lock_outline_rounded,
                           obscureText: true,
                           textInputAction: TextInputAction.done,
                           autofillHints: const [AutofillHints.password],
                           onFieldSubmitted: (_) => _onLogin(),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Password is required';
-                            if (v.length < 6) return 'Password must be at least 6 characters';
+                            if (v == null || v.isEmpty) return lang.translate('password_required');
+                            if (v.length < 6) return lang.translate('password_min');
                             return null;
                           },
                         ),
@@ -152,7 +154,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         // Login button
                         Consumer<AuthProvider>(
                           builder: (context, auth, _) => AppButton(
-                            label: 'Login',
+                            label: lang.translate('login'),
                             isLoading: auth.isLoading,
                             onPressed: auth.isLoading ? null : _onLogin,
                           ),
@@ -166,9 +168,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             context.push('/phone-auth');
                           },
                           icon: const Icon(Icons.phone_android_rounded, size: 20),
-                          label: const Text(
-                            'Login via SMS OTP',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                          label: Text(
+                            lang.translate('login_via_otp'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -184,7 +186,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "Don't have an account? ",
+                              lang.translate('dont_have_account'),
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                             GestureDetector(
@@ -193,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 context.push('/register');
                               },
                               child: Text(
-                                'Register',
+                                lang.translate('register'),
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                       color: AppTheme.primary,
                                       fontWeight: FontWeight.w600,

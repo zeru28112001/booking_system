@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../domain/entities/staff.dart';
@@ -30,7 +32,7 @@ class StaffPicker extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Select Staff / Pro', style: theme.textTheme.titleLarge),
+            Text(context.read<AppLanguageProvider>().translate('select_staff_pro'), style: theme.textTheme.titleLarge),
             Text(
               '${staffList.where((s) => s.isAvailableToday).length} Available Today',
               style: theme.textTheme.bodySmall?.copyWith(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
@@ -72,7 +74,7 @@ class _SavedLocationsBottomSheetState extends State<SavedLocationsBottomSheet> {
                   TextButton.icon(
                     onPressed: () => _openMapPicker(context),
                     icon: const Icon(Icons.edit_location_alt_rounded, size: 18),
-                    label: const Text('Adjust Pin'),
+                    label: Text(context.read<AppLanguageProvider>().translate('adjust_pin')),
                   ),
                 ],
               ),
@@ -244,7 +246,7 @@ class _SavedLocationsBottomSheetState extends State<SavedLocationsBottomSheet> {
                   OutlinedButton.icon(
                     onPressed: () => _openMapPicker(context),
                     icon: const Icon(Icons.add_location_alt_outlined),
-                    label: const Text('Add New Location'),
+                    label: Text(context.read<AppLanguageProvider>().translate('add_new_location')),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: AppConstants.spaceMd),
                     ),

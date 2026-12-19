@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -39,7 +41,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     final shouldCancel = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Cancel booking?'),
+        title: Text(context.read<AppLanguageProvider>().translate('cancel_booking')+'?'),
         content: Text(
           'Your appointment with $providerName will be cancelled. '
           'This cannot be undone.',
@@ -47,7 +49,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Keep it'),
+            child: Text(context.read<AppLanguageProvider>().translate('keep_it')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -81,7 +83,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Booking details'),
+        title: Text(context.read<AppLanguageProvider>().translate('booking_details')),
         actions: [
           IconButton(
             icon: const Icon(Icons.home_rounded),
@@ -121,7 +123,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Status', style: theme.textTheme.titleLarge),
+                Text(context.read<AppLanguageProvider>().translate('status'), style: theme.textTheme.titleLarge),
                 const SizedBox(height: AppConstants.spaceMd),
                 AnimatedBookingStepper(status: current.status),
                 const SizedBox(height: AppConstants.spaceLg),

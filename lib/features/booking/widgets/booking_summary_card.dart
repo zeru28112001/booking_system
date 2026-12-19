@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter/services.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
@@ -54,7 +56,7 @@ class BookingSummaryCard extends StatelessWidget {
           const Divider(height: AppConstants.spaceLg),
           Row(
             children: [
-              Text('Total', style: theme.textTheme.titleMedium),
+              Text(context.read<AppLanguageProvider>().translate('total'), style: theme.textTheme.titleMedium),
               const Spacer(),
               Text(
                 AppFormatters.currency(booking.price),

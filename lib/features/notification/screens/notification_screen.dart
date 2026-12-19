@@ -4,6 +4,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/notification_provider.dart';
 import '../data/models/notification_model.dart';
+import '../../../core/localization/app_language_provider.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -69,6 +70,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
@@ -88,7 +90,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               if (provider.unreadCount == 0) return const SizedBox.shrink();
               return TextButton(
                 onPressed: () => provider.markAllAsRead(),
-                child: const Text('Mark all as read'),
+                child: Text(lang.translate('mark_all_read')),
               );
             },
           ),
@@ -113,7 +115,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: () => provider.fetchNotifications(refresh: true),
-                    child: const Text('Retry'),
+                    child: Text(lang.translate('retry')),
                   ),
                 ],
               ),

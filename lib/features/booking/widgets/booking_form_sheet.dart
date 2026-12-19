@@ -1,5 +1,7 @@
 import '../../provider_portal/domain/entities/payment_method_config.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/localization/app_language_provider.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
@@ -368,7 +370,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           ),
         ),
         const SizedBox(height: AppConstants.spaceLg),
-        Text('Select date', style: theme.textTheme.titleMedium),
+        Text(context.read<AppLanguageProvider>().translate('select_date'), style: theme.textTheme.titleMedium),
         const SizedBox(height: AppConstants.spaceSm),
         DateStrip(
           selectedDate: _selectedDate,
@@ -376,7 +378,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
           isTodayDisabled: widget.isClosedToday,
         ),
         const SizedBox(height: AppConstants.spaceMd),
-        Text('Select time', style: theme.textTheme.titleMedium),
+        Text(context.read<AppLanguageProvider>().translate('select_time'), style: theme.textTheme.titleMedium),
         const SizedBox(height: AppConstants.spaceSm),
         if (booking.isLoading)
           const SizedBox(
@@ -404,7 +406,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (widget.isShop && widget.isHomeService) ...[
-                Text('Service Location Mode', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                Text(context.read<AppLanguageProvider>().translate('service_location_mode'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
                 const SizedBox(height: AppConstants.spaceSm),
                 Row(
                   children: [
@@ -668,7 +670,7 @@ class _BookingFormSheetState extends State<BookingFormSheet> {
               const Divider(height: AppConstants.spaceLg),
               Row(
                 children: [
-                  Text('Total', style: theme.textTheme.titleMedium),
+                  Text(context.read<AppLanguageProvider>().translate('total'), style: theme.textTheme.titleMedium),
                   const Spacer(),
                   Text(
                     AppFormatters.currency(widget.price),

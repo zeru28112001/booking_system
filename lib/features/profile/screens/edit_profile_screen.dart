@@ -54,6 +54,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     final profile = context.watch<ProfileProvider>().profile;
     final langProvider = context.watch<AppLanguageProvider>();
 
@@ -74,7 +75,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 label: 'Full Name',
                 prefixIcon: Icons.person_outline_rounded,
                 validator: (val) =>
-                    val == null || val.trim().isEmpty ? 'Name is required' : null,
+                    val == null || val.trim().isEmpty ? lang.translate('name_required') : null,
               ),
               const SizedBox(height: AppConstants.spaceMd),
               AppTextField(

@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_language_provider.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final lang = context.watch<AppLanguageProvider>();
     final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        title: const Text('Privacy Policy'),
+        title: Text(lang.translate('privacy_policy_title')),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(AppConstants.spaceLg),

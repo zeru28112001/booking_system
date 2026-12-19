@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/localization/app_language_provider.dart';
 import '../providers/auth_provider.dart';
 
 class PhoneAuthScreen extends StatefulWidget {
@@ -82,7 +83,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           setState(() => _isLoading = false);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Verification Failed: ${e.message}'),
+              content: Text('${context.read<AppLanguageProvider>().translate('phone_verification')}: ${e.message}'),
               backgroundColor: AppTheme.error,
             ),
           );
@@ -97,7 +98,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
           _startTimer();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('OTP Code sent to $formattedPhone'),
+              content: Text('${context.read<AppLanguageProvider>().translate('otp_sent_success')} $formattedPhone'),
               backgroundColor: AppTheme.success,
             ),
           );
@@ -119,7 +120,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
     final otp = _otpController.text.trim();
     if (otp.length < 6 || _verificationId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a valid 6-digit OTP code')),
+        SnackBar(content: Text(context.read<AppLanguageProvider>().translate('enter_valid_otp'))),
       );
       return;
     }
@@ -138,7 +139,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
       setState(() => _isLoading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Invalid OTP Code. Please try again: ${e.toString()}'),
+          content: Text('${context.read<AppLanguageProvider>().translate('invalid_otp')} ${e.toString()}'),
           backgroundColor: AppTheme.error,
         ),
       );
@@ -196,6 +197,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = context.watch<AppLanguageProvider>();
     final primaryColor = theme.primaryColor;
 
     return Scaffold(
@@ -231,7 +233,7 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  _isOtpSent ? 'Verify OTP Code' : 'Phone Verification',
+                  _isOtpSent ? lang.translate('verify_otp_code') : lang.translate('phone_verification'),
                   style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
@@ -242,8 +244,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _isOtpSent
-                      ? 'Enter the 6-digit verification code sent to ${_phoneController.text}'
-                      : 'We will send a 6-digit SMS OTP verification code to log in securely.',
+                      ? '${lang.translate('otp_sent_to')} ${_phoneController.text}'
+                      : lang.translate('we_will_send_otp'),
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppTheme.textSecondary,
@@ -261,8 +263,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                       color: AppTheme.onBackground,
                     ),
                     decoration: InputDecoration(
-                      labelText: 'Phone Number',
-                      hintText: '09 123 456 789',
+                      labelText: lang.translate('phone_number'),
+                      hintText: lang.translate('phone_hint'),
                       prefixIcon: const Icon(Icons.phone_outlined),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(AppConstants.radiusLg),
@@ -272,10 +274,10 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                     ),
                     validator: (val) {
                       if (val == null || val.trim().isEmpty) {
-                        return 'Please enter phone number';
+                        return lang.translate('phone_required');
                       }
                       if (val.trim().length < 8) {
-                        return 'Enter a valid phone number';
+                        return lang.translate('phone_invalid');
                       }
                       return null;
                     },
@@ -303,9 +305,9 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text(
-                              'Send Verification Code',
-                              style: TextStyle(
+                          : Text(
+                              lang.translate('send_otp'),
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -351,8 +353,8 @@ class _PhoneAuthScreenState extends State<PhoneAuthScreen> {
                         onPressed: _timerSeconds == 0 ? _sendOtp : null,
                         child: Text(
                           _timerSeconds > 0
-                              ? 'Resend in ${_timerSeconds}s'
-                              : 'Resend Code',
+                              ? '${lang.translate('resend_in')} $_timerSeconds${lang.translate('seconds')}'
+                              : lang.translate('resend_code'),
                           style: TextStyle(
                             color: _timerSeconds == 0
                                 ? primaryColor
